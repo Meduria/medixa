@@ -1,0 +1,19 @@
+/* Medixa motion system — subtle, fast, and shared across every page. */
+:root{--mx-motion-fast:180ms;--mx-motion:320ms;--mx-motion-slow:460ms;--mx-ease:cubic-bezier(.22,1,.36,1);--mx-ease-liquid:cubic-bezier(.2,.85,.25,1.15)}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+a,button,[role="button"],input[type="button"],input[type="submit"],summary{ -webkit-tap-highlight-color:transparent }
+a,button,[role="button"],input[type="button"],input[type="submit"],summary{
+  transition:color var(--mx-motion) var(--mx-ease),background-color var(--mx-motion) var(--mx-ease),border-color var(--mx-motion) var(--mx-ease),box-shadow var(--mx-motion) var(--mx-ease),transform var(--mx-motion) var(--mx-ease),opacity var(--mx-motion) var(--mx-ease),filter var(--mx-motion) var(--mx-ease);
+}
+button,[role="button"],input[type="button"],input[type="submit"]{position:relative;isolation:isolate;overflow:hidden}
+a:active,button:active,[role="button"]:active,input[type="button"]:active,input[type="submit"]:active{transform:scale(.975);transition-duration:var(--mx-motion-fast)}
+a:focus-visible,button:focus-visible,[role="button"]:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.mx-ripple{position:absolute;z-index:-1;pointer-events:none;border-radius:50%;width:12px;height:12px;background:currentColor;opacity:.16;transform:translate(-50%,-50%) scale(0);animation:mx-liquid-ripple 620ms var(--mx-ease) forwards}
+@keyframes mx-liquid-ripple{0%{transform:translate(-50%,-50%) scale(0);opacity:.2}65%{opacity:.12}100%{transform:translate(-50%,-50%) scale(22);opacity:0}}
+@media(hover:hover){
+ a:hover,button:hover,[role="button"]:hover,input[type="button"]:hover,input[type="submit"]:hover{transform:translateY(-2px)}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
+}

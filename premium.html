@@ -12,6 +12,7 @@
 :root{--paper:#faf6f0;--surface:#fff;--wine:#9c1f3b;--wine-wash:#f6e4e7;--ink:#241e18;--muted:#766b5f;--line:#e3d7c3;--max:980px}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,sans-serif;-webkit-font-smoothing:antialiased}a{color:inherit}.top{max-width:var(--max);margin:auto;padding:24px;display:flex;justify-content:space-between;align-items:center}.brand{font:600 25px Newsreader,serif;text-decoration:none}.brand span{color:var(--wine)}.back{font-size:13px;color:var(--muted);text-decoration:none}.hero{max-width:var(--max);margin:auto;padding:65px 24px 42px;text-align:center;border-bottom:1px solid var(--line)}.eyebrow{color:var(--wine);font:italic 15px Newsreader,serif}.hero h1{font:500 clamp(38px,6vw,58px)/1.05 Newsreader,serif;max-width:15ch;margin:12px auto}.hero h1 em{color:var(--wine)}.lede{max-width:590px;margin:auto;color:var(--muted);font-size:15px;line-height:1.75}.plans{max-width:850px;margin:46px auto;padding:0 24px;display:grid;grid-template-columns:1fr 1fr;gap:18px}.plan{background:var(--surface);border:1px solid var(--line);padding:28px}.plan.featured{border-color:var(--wine);box-shadow:0 8px 30px #9c1f3b12}.badge{display:inline-block;padding:6px 9px;background:var(--wine-wash);color:var(--wine);font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}.plan h2{font:500 29px Newsreader,serif;margin:18px 0 4px}.price{font:500 38px Newsreader,serif;margin:12px 0 4px}.price small{font:500 12px Inter,sans-serif;color:var(--muted)}.note{font-size:13px;color:var(--muted);line-height:1.6;min-height:40px}.features{list-style:none;padding:0;margin:22px 0 28px}.features li{padding:10px 0;border-bottom:1px solid #eee8df;font-size:13px;color:#51483f}.features li:before{content:"✓";color:var(--wine);font-weight:700;margin-right:10px}.cta{display:block;padding:14px 16px;background:var(--ink);color:#fff;text-align:center;text-decoration:none;font-size:13px;font-weight:600}.featured .cta{background:var(--wine)}.fineprint{max-width:800px;margin:0 auto 56px;padding:0 24px;color:var(--muted);font-size:12px;line-height:1.7}.roadmap{max-width:800px;margin:0 auto 70px;padding:0 24px}.roadmap h2{font:500 30px Newsreader,serif}.roadmap p{color:var(--muted);font-size:14px;line-height:1.7}.roadmap ul{padding-left:20px;color:var(--muted);font-size:14px;line-height:1.9}footer{border-top:1px solid var(--line);padding:24px;text-align:center;color:var(--muted);font-size:12px}@media(max-width:650px){.plans{grid-template-columns:1fr}.hero{padding-top:44px}.top{padding:18px 20px}}
 </style>
+  <link rel="stylesheet" href="assets/motion.css">
 </head>
 <body>
 <header class="top"><a class="brand" href="index.html">medixa<span>.</span></a><a class="back" href="index.html">← Back to library</a></header>
@@ -43,5 +44,6 @@
 </section>
 </main>
 <footer>© 2026 Medixa · Study medicine with clarity.</footer>
+  <script src="assets/motion.js" defer></script>
 </body>
 </html>
