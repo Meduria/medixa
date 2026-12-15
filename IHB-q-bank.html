@@ -317,6 +317,7 @@ a:hover{text-decoration:underline;}
         <button class="btn-primary" id="sign-in-btn" type="button">Sign in</button>
         <button class="btn-ghost" id="sign-up-btn" type="button">Create account</button>
         <button class="btn-ghost" id="sign-out-btn" type="button" hidden>Sign out</button>
+        <button class="btn-primary" id="purchase-btn" type="button" disabled>Unlock all 500 questions · EGP 99</button>
       </div>
       <p class="panel-note" id="auth-message" role="status"></p>
     </div>
@@ -422,6 +423,8 @@ async function refreshAccount(){
   const {data:{session}}=await supabaseClient.auth.getSession();
   status.textContent=session ? 'Signed in as '+session.user.email+'. Access is checked securely for every question request.' : 'Not signed in. You can still try the free five-question preview.';
   signOut.hidden=!session;
+  const purchase=document.getElementById('purchase-btn');
+  if(purchase) purchase.disabled=!session;
 }
 async function authAction(kind){
   const email=document.getElementById('auth-email').value.trim();
@@ -440,6 +443,30 @@ document.getElementById('sign-in-btn').addEventListener('click',()=>authAction('
 document.getElementById('sign-up-btn').addEventListener('click',()=>authAction('signup'));
 document.getElementById('sign-out-btn').addEventListener('click',async()=>{await supabaseClient.auth.signOut();await refreshAccount();await loadQuestions();});
 refreshAccount();
+
+async function startIhbCheckout(){
+  const msg=document.getElementById('auth-message');
+  if(!supabaseClient){msg.textContent='Sign-in is not configured yet.';return;}
+  const {data:{session}}=await supabaseClient.auth.getSession();
+  if(!session){msg.textContent='Create an account or sign in before purchasing.';return;}
+  const button=document.getElementById('purchase-btn');
+  button.disabled=true;button.textContent='Creating secure checkout…';
+  try{
+    const response=await fetch('/api/create-kashier-session',{
+      method:'POST',
+      headers:{'Content-Type':'application/json',Authorization:'Bearer '+session.access_token},
+      body:JSON.stringify({product:'ihb-q-bank'})
+    });
+    const result=await response.json();
+    if(!response.ok) throw new Error(result.error||'Checkout is unavailable.');
+    window.location.assign(result.checkoutUrl);
+  }catch(error){
+    msg.textContent=error.message;
+    button.disabled=false;button.textContent='Unlock all 500 questions · EGP 99';
+  }
+}
+document.getElementById('purchase-btn').addEventListener('click',startIhbCheckout);
+
 loadQuestions();
 
 const CATEGORIES = [...new Set(QUESTIONS.map(q => q.category))].sort();
@@ -515,6 +542,8 @@ async function loadQuestions(){
       btn.dataset.topic=cat;btn.textContent=cat;topicChipsWrap.appendChild(btn);
     });
     if(selectedTopic!=='All'&&!QUESTIONS.some(q=>q.category===selectedTopic)) state.topic='All';
+    const purchaseButton=document.getElementById('purchase-btn');
+    if(purchaseButton) purchaseButton.hidden=payload.premium;
     const accessNote=document.getElementById('account-status');
     accessNote.textContent=payload.premium
       ? 'Premium access · all '+payload.total+' IHB questions available.'
