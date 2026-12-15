@@ -57,6 +57,7 @@ create table if not exists public.learning_items (
 create index if not exists purchases_user_status_idx on public.purchases(user_id, status);
 create index if not exists entitlements_user_product_idx on public.entitlements(user_id, product_id);
 create index if not exists learning_items_product_order_idx on public.learning_items(product_id, sort_order);
+create unique index if not exists learning_items_product_sort_unique on public.learning_items(product_id, sort_order);
 
 alter table public.products enable row level security;
 alter table public.purchases enable row level security;
