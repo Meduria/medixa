@@ -323,6 +323,27 @@
   }
   footer a:hover{ border-color:var(--cherry); }
 
+  .account-trigger{appearance:none;border:1px solid var(--cherry);background:var(--cherry);color:#fff;padding:9px 15px;font:600 12px Inter,sans-serif;cursor:pointer}
+  .account-trigger:hover{background:var(--cherry-bright)}
+  .account-modal[hidden]{display:none}
+  .account-modal{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:20px;background:rgba(25,19,17,.58);backdrop-filter:blur(5px)}
+  .account-dialog{position:relative;width:min(100%,440px);background:var(--off-white);border:1px solid var(--line);padding:34px;box-shadow:0 24px 80px #0003;animation:fadeUp .2s ease both}
+  .modal-close{position:absolute;right:16px;top:13px;border:0;background:none;color:var(--stone);font-size:25px;cursor:pointer}
+  .modal-kicker{margin:0 0 8px;color:var(--cherry);font:italic 15px Newsreader,serif}
+  .account-dialog h2{font:500 34px Newsreader,serif;margin:0 0 8px}
+  .modal-copy{font-size:13px;line-height:1.6;color:var(--stone);margin:0 0 22px}
+  .auth-tabs{display:flex;gap:6px;margin-bottom:18px;border-bottom:1px solid var(--line)}
+  .auth-tab{border:0;background:none;padding:10px 14px;color:var(--stone);font:600 13px Inter,sans-serif;cursor:pointer;border-bottom:2px solid transparent}
+  .auth-tab.active{color:var(--cherry);border-color:var(--cherry)}
+  .auth-form{display:grid;gap:11px}
+  .auth-form input{width:100%;padding:13px 14px;border:1px solid var(--line);background:#fff;font:14px Inter,sans-serif;outline-color:var(--cherry)}
+  .auth-submit{border:0;background:var(--cherry);color:#fff;padding:14px;font:600 13px Inter,sans-serif;cursor:pointer}
+  .auth-submit:disabled{opacity:.55;cursor:wait}
+  .auth-message{min-height:20px;margin:13px 0 0;color:var(--stone);font-size:12px;line-height:1.5}
+  .auth-message.error{color:#b42336}
+  .account-foot{margin:16px 0 0;color:var(--stone);font-size:11px;line-height:1.5}
+  body.modal-open{overflow:hidden}
+  @media(max-width:720px){.topbar nav{width:100%;align-items:center}.account-trigger{flex:0 0 auto}.account-dialog{padding:30px 22px}}
   /* entrance */
   .fade-in{
     animation:fadeUp 0.6s ease both;
@@ -342,6 +363,7 @@
       <a href="#catalog">Catalog</a>
       <a href="#catalog">Articles</a>
       <a href="premium.html">Premium</a>
+      <button class="account-trigger" id="open-account" type="button">Sign in</button>
     </nav>
   </header>
 
@@ -501,6 +523,26 @@
     <p class="empty" id="empty">Nothing filed under this category yet — check back soon.</p>
   </section>
 
+  <div class="account-modal" id="account-modal" hidden>
+    <section class="account-dialog" role="dialog" aria-modal="true" aria-labelledby="account-title">
+      <button class="modal-close" id="close-account" type="button" aria-label="Close">×</button>
+      <p class="modal-kicker">Your Medixa account</p>
+      <h2 id="account-title">Welcome to Medixa.</h2>
+      <p class="modal-copy">Sign in to continue your learning, or create a free account to keep your access connected across the library.</p>
+      <div class="auth-tabs" role="tablist" aria-label="Account action">
+        <button class="auth-tab active" id="tab-signin" type="button" role="tab" aria-selected="true">Sign in</button>
+        <button class="auth-tab" id="tab-signup" type="button" role="tab" aria-selected="false">Create account</button>
+      </div>
+      <form class="auth-form" id="account-form">
+        <input id="account-email" type="email" autocomplete="email" placeholder="Email address" aria-label="Email address" required>
+        <input id="account-password" type="password" autocomplete="current-password" placeholder="Password (at least 6 characters)" aria-label="Password" minlength="6" required>
+        <button class="auth-submit" id="account-submit" type="submit">Sign in</button>
+      </form>
+      <p class="auth-message" id="account-message" role="status" aria-live="polite"></p>
+      <p class="account-foot">Creating an account is free. You can explore available free resources without purchasing anything.</p>
+    </section>
+  </div>
+
   <footer>
     <div class="inner">
       <span>&copy; 2026 Medixa</span>
@@ -508,6 +550,8 @@
     </div>
   </footer>
 
+<script src="supabase-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
   const buttons = document.querySelectorAll('.filters button');
   const cards = document.querySelectorAll('.card');
@@ -531,6 +575,86 @@
       empty.classList.toggle('show', visibleCount === 0);
     });
   });
+</script>
+
+
+<script>
+(() => {
+  const modal=document.getElementById('account-modal');
+  const openBtn=document.getElementById('open-account');
+  const closeBtn=document.getElementById('close-account');
+  const form=document.getElementById('account-form');
+  const message=document.getElementById('account-message');
+  const submit=document.getElementById('account-submit');
+  const signInTab=document.getElementById('tab-signin');
+  const signUpTab=document.getElementById('tab-signup');
+  let mode='signin';
+  const url=window.MEDIXA_SUPABASE_URL||'';
+  const key=window.MEDIXA_SUPABASE_ANON_KEY||'';
+  const client=(url&&key&&window.supabase)?window.supabase.createClient(url,key):null;
+
+  function setMode(next){
+    mode=next;
+    signInTab.classList.toggle('active',mode==='signin');
+    signUpTab.classList.toggle('active',mode==='signup');
+    signInTab.setAttribute('aria-selected',String(mode==='signin'));
+    signUpTab.setAttribute('aria-selected',String(mode==='signup'));
+    submit.textContent=mode==='signin'?'Sign in':'Create free account';
+    document.getElementById('account-password').autocomplete=mode==='signin'?'current-password':'new-password';
+    message.textContent='';
+    message.classList.remove('error');
+  }
+  function showModal(next='signin'){
+    setMode(next);modal.hidden=false;document.body.classList.add('modal-open');
+    window.setTimeout(()=>document.getElementById('account-email').focus(),30);
+  }
+  function hideModal(){modal.hidden=true;document.body.classList.remove('modal-open');}
+  openBtn?.addEventListener('click',()=>showModal('signin'));
+  closeBtn.addEventListener('click',hideModal);
+  modal.addEventListener('click',e=>{if(e.target===modal)hideModal();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)hideModal();});
+  signInTab.addEventListener('click',()=>setMode('signin'));
+  signUpTab.addEventListener('click',()=>setMode('signup'));
+
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();
+    message.classList.remove('error');
+    if(!client){message.textContent='Account access is not configured yet. Please try again later.';message.classList.add('error');return;}
+    const email=document.getElementById('account-email').value.trim();
+    const password=document.getElementById('account-password').value;
+    if(password.length<6){message.textContent='Use a password with at least 6 characters.';message.classList.add('error');return;}
+    submit.disabled=true;submit.textContent=mode==='signin'?'Signing in…':'Creating account…';
+    try{
+      const result=mode==='signin'
+        ? await client.auth.signInWithPassword({email,password})
+        : await client.auth.signUp({email,password,options:{emailRedirectTo:window.location.origin+'/index.html'}});
+      if(result.error) throw result.error;
+      if(mode==='signup'&&!result.data.session){
+        message.textContent='Account created. Check your email for the confirmation link, then sign in here.';
+      }else{
+        message.textContent=mode==='signup'?'Your account is ready.':'You are signed in.';
+        openBtn.textContent='My account';
+        window.setTimeout(hideModal,850);
+      }
+    }catch(error){
+      message.textContent=error.message||'Something went wrong. Please try again.';
+      message.classList.add('error');
+    }finally{
+      submit.disabled=false;submit.textContent=mode==='signin'?'Sign in':'Create free account';
+    }
+  });
+
+  if(client){
+    client.auth.getSession().then(({data:{session}})=>{
+      if(session)openBtn.textContent='My account';
+    });
+    client.auth.onAuthStateChange((_event,session)=>{
+      openBtn.textContent=session?'My account':'Sign in';
+    });
+  }
+  const requested=new URLSearchParams(window.location.search).get('auth');
+  if(requested==='signin'||requested==='signup')showModal(requested);
+})();
 </script>
 
 </body>
