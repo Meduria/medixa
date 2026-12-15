@@ -439,6 +439,7 @@ document.getElementById('sign-in-btn').addEventListener('click',()=>authAction('
 document.getElementById('sign-up-btn').addEventListener('click',()=>authAction('signup'));
 document.getElementById('sign-out-btn').addEventListener('click',async()=>{await supabaseClient.auth.signOut();await refreshAccount();});
 refreshAccount();
+loadQuestions();
 
 const CATEGORIES = [...new Set(QUESTIONS.map(q => q.category))].sort();
 const topicChipsWrap = document.getElementById('topic-chips');
@@ -493,10 +494,10 @@ document.getElementById('retry-btn').addEventListener('click', () => {
   window.scrollTo({top:0, behavior:'smooth'});
 });
 
-async function startQuiz(){
+async function loadQuestions(){
   const startBtn=document.getElementById('start-btn');
   startBtn.disabled=true;
-  startBtn.textContent='Loading questions…';
+  startBtn.textContent='Loading preview…';
   try{
     const {data:{session}}=supabaseClient ? await supabaseClient.auth.getSession() : {data:{session:null}};
     const headers={};
@@ -505,19 +506,32 @@ async function startQuiz(){
     const payload=await response.json();
     if(!response.ok) throw new Error(payload.error||'Unable to load questions.');
     QUESTIONS.splice(0,QUESTIONS.length,...payload.questions);
-    state.topic='All';
-    state.length=25;
-    document.getElementById('topic-chips').innerHTML='<button class="chip is-active" data-topic="All">All Topics</button>';
+    const selectedTopic=state.topic;
+    topicChipsWrap.innerHTML='<button class="chip '+(selectedTopic==='All'?'is-active':'')+'" data-topic="All">All Topics</button>';
     [...new Set(QUESTIONS.map(q=>q.category))].sort().forEach(cat=>{
-      const b=document.createElement('button');b.className='chip';b.dataset.topic=cat;b.textContent=cat;topicChipsWrap.appendChild(b);
+      const btn=document.createElement('button');
+      btn.className='chip'+(selectedTopic===cat?' is-active':'');
+      btn.dataset.topic=cat;btn.textContent=cat;topicChipsWrap.appendChild(btn);
     });
+    if(selectedTopic!=='All'&&!QUESTIONS.some(q=>q.category===selectedTopic)) state.topic='All';
     const accessNote=document.getElementById('account-status');
-    accessNote.textContent=payload.premium?'Premium access · all '+payload.total+' IHB questions available.':'Free preview · '+payload.questions.length+' of '+payload.total+' questions. Premium unlocks the complete bank.';
+    accessNote.textContent=payload.premium
+      ? 'Premium access · all '+payload.total+' IHB questions available.'
+      : 'Free preview · '+payload.questions.length+' of '+payload.total+' questions. Premium unlocks the complete bank.';
+    startBtn.disabled=false;startBtn.textContent='Start quiz';
+    return true;
   }catch(error){
     document.getElementById('auth-message').textContent=error.message;
-    startBtn.disabled=false;startBtn.textContent='Start quiz';return;
+    startBtn.disabled=false;startBtn.textContent='Try loading questions again';
+    return false;
   }
-  startBtn.disabled=false;startBtn.textContent='Start quiz';
+}
+
+async function startQuiz(){
+  if(QUESTIONS.length===0){
+    const loaded=await loadQuestions();
+    if(!loaded) return;
+  }
   let filtered = state.topic === 'All'
     ? QUESTIONS
     : QUESTIONS.filter(q => q.category === state.topic);
