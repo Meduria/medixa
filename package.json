@@ -1,0 +1,10 @@
+{
+  "name": "medixa",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Medixa medical learning platform",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "migrate:ihb": "node scripts/migrate-ihb-from-github.js"
+  }
+}
