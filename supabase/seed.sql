@@ -6,4 +6,5 @@ set name = excluded.name,
     description = excluded.description,
     product_type = excluded.product_type,
     price_egp = excluded.price_egp,
-    billing_period = excluded.billing_period;
+    billing_period = excluded.billing_period,
+    active = true;
