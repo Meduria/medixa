@@ -434,10 +434,11 @@ async function authAction(kind){
     : await supabaseClient.auth.signInWithPassword({email,password});
   msg.textContent=result.error ? result.error.message : (kind==='signup'?'Check your email to confirm your account.':'Signed in successfully.');
   await refreshAccount();
+  if(kind==='signin' && !result.error) await loadQuestions();
 }
 document.getElementById('sign-in-btn').addEventListener('click',()=>authAction('signin'));
 document.getElementById('sign-up-btn').addEventListener('click',()=>authAction('signup'));
-document.getElementById('sign-out-btn').addEventListener('click',async()=>{await supabaseClient.auth.signOut();await refreshAccount();});
+document.getElementById('sign-out-btn').addEventListener('click',async()=>{await supabaseClient.auth.signOut();await refreshAccount();await loadQuestions();});
 refreshAccount();
 loadQuestions();
 
