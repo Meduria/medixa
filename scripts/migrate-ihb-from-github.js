@@ -4,13 +4,19 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const sourcePath = process.argv[2] || path.join(__dirname, '..', 'IHB-q-bank-source.html');
+const historicalSourceUrl = 'https://raw.githubusercontent.com/Meduria/medixa/786243417fd76407eac2173b0ebfcb9fa650eb3b/IHB-q-bank.html';
 const url = process.env.SUPABASE_URL;
 const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
 if (!url || !key) throw new Error('Set SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in your local environment.');
-if (!fs.existsSync(sourcePath)) throw new Error(`Source HTML not found: ${sourcePath}`);
+async function loadSource() {
+  if (fs.existsSync(sourcePath)) return fs.readFileSync(sourcePath, 'utf8');
+  const response = await fetch(historicalSourceUrl);
+  if (!response.ok) throw new Error(`Could not download original IHB source: ${response.status}. Pass a local source file path as the first argument.`);
+  return response.text();
+}
 
-const html = fs.readFileSync(sourcePath, 'utf8');
+let html;
 const marker = 'const QUESTIONS = ';
 const start = html.indexOf(marker);
 const end = html.indexOf('\n;\n\nconst CATEGORIES', start);
@@ -36,6 +42,7 @@ async function rest(pathname, options = {}) {
 }
 
 (async () => {
+  html = await loadSource();
   const lookup = await fetch(`${url}/rest/v1/products?slug=eq.ihb-q-bank&select=id`, {
     headers: { apikey: key, Authorization: `Bearer ${key}` }
   });
