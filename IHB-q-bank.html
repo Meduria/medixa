@@ -307,16 +307,10 @@ a:hover{text-decoration:underline;}
 
   <section class="setup-panel" id="account-panel">
     <div class="panel-inner">
-      <h2>Your Medixa account</h2>
-      <p class="panel-note" id="account-status">Try five IHB questions free. Sign in to access any Premium purchases.</p>
-      <div class="field-group" style="display:flex;flex-wrap:wrap;gap:.6rem">
-        <input id="auth-email" type="email" autocomplete="email" placeholder="Email address" style="flex:1;min-width:190px;padding:.8rem;border:1px solid var(--line);border-radius:8px">
-        <input id="auth-password" type="password" autocomplete="current-password" placeholder="Password" style="flex:1;min-width:190px;padding:.8rem;border:1px solid var(--line);border-radius:8px">
-      </div>
-      <div style="display:flex;gap:.6rem;flex-wrap:wrap">
-        <button class="btn-primary" id="sign-in-btn" type="button">Sign in</button>
-        <button class="btn-ghost" id="sign-up-btn" type="button">Create account</button>
-        <button class="btn-ghost" id="sign-out-btn" type="button" hidden>Sign out</button>
+      <h2>Your Medixa access</h2>
+      <p class="panel-note" id="account-status">Try the free five-question preview. Sign in from the Medixa home page to access your account and purchases.</p>
+      <div style="display:flex;gap:.6rem;flex-wrap:wrap;align-items:center">
+        <a class="btn-ghost" id="home-account-link" href="index.html?auth=signin">Sign in / Create account</a>
         <button class="btn-primary" id="purchase-btn" type="button" disabled>Unlock all 500 questions · EGP 99</button>
       </div>
       <p class="panel-note" id="auth-message" role="status"></p>
@@ -418,37 +412,27 @@ const QUESTIONS = [];
 
 async function refreshAccount(){
   const status=document.getElementById('account-status');
-  const signOut=document.getElementById('sign-out-btn');
-  if(!supabaseClient){status.textContent='Account sign-in will be available after Supabase project settings are configured.';return;}
-  const {data:{session}}=await supabaseClient.auth.getSession();
-  status.textContent=session ? 'Signed in as '+session.user.email+'. Access is checked securely for every question request.' : 'Not signed in. You can still try the free five-question preview.';
-  signOut.hidden=!session;
+  const link=document.getElementById('home-account-link');
   const purchase=document.getElementById('purchase-btn');
+  if(!supabaseClient){
+    status.textContent='Account access is being configured. You can still try the free preview when the question service is available.';
+    link.hidden=false;
+    return;
+  }
+  const {data:{session}}=await supabaseClient.auth.getSession();
+  status.textContent=session
+    ? 'Signed in as '+session.user.email+'. Your access is checked securely.'
+    : 'Try the free five-question preview. Sign in from the Medixa home page to access your account and purchases.';
+  link.hidden=!!session;
   if(purchase) purchase.disabled=!session;
 }
-async function authAction(kind){
-  const email=document.getElementById('auth-email').value.trim();
-  const password=document.getElementById('auth-password').value;
-  const msg=document.getElementById('auth-message');
-  if(!supabaseClient){msg.textContent='Supabase is not configured yet. Add the project URL and anon key to the deployment.';return;}
-  if(!email||!password){msg.textContent='Enter your email and password.';return;}
-  const result=kind==='signup'
-    ? await supabaseClient.auth.signUp({email,password})
-    : await supabaseClient.auth.signInWithPassword({email,password});
-  msg.textContent=result.error ? result.error.message : (kind==='signup'?'Check your email to confirm your account.':'Signed in successfully.');
-  await refreshAccount();
-  if(kind==='signin' && !result.error) await loadQuestions();
-}
-document.getElementById('sign-in-btn').addEventListener('click',()=>authAction('signin'));
-document.getElementById('sign-up-btn').addEventListener('click',()=>authAction('signup'));
-document.getElementById('sign-out-btn').addEventListener('click',async()=>{await supabaseClient.auth.signOut();await refreshAccount();await loadQuestions();});
 refreshAccount();
 
 async function startIhbCheckout(){
   const msg=document.getElementById('auth-message');
   if(!supabaseClient){msg.textContent='Sign-in is not configured yet.';return;}
   const {data:{session}}=await supabaseClient.auth.getSession();
-  if(!session){msg.textContent='Create an account or sign in before purchasing.';return;}
+  if(!session){window.location.assign('index.html?auth=signin');return;}
   const button=document.getElementById('purchase-btn');
   button.disabled=true;button.textContent='Creating secure checkout…';
   try{
