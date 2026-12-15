@@ -20,6 +20,7 @@ svg{max-width:100%;height:auto;display:block;margin:.5rem auto}svg text{fill:var
 .bar{height:6px;background:var(--l);border-radius:9px}.bar div{height:100%;background:var(--g);border-radius:9px}
 footer{text-align:center;color:var(--m);padding:2rem;font-size:.85rem}footer a{color:var(--p)}
 </style>  <link rel="stylesheet" href="assets/motion.css">
+<link rel="stylesheet" href="assets/library.css">
 </head><body>
 <header><h1>Histology Revision</h1><p>Microtechniques · Stains · Microscopes · Cell Organelles — lecture notes</p></header>
 <nav><a href="#basics">Basics</a><a href="#tech">Microtechniques</a><a href="#stain">Stains</a><a href="#scope">Microscopes</a><a href="#mem">Membranous</a><a href="#non">Non-membranous</a><a href="#quiz">Quiz</a></nav>
@@ -223,4 +224,5 @@ const r=Q[i],o=sh(r.slice(1));q.innerHTML=`<div class="bar"><div style="width:${
 q.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{q.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.textContent==r[1])x.classList.add('ok')});if(b.textContent==r[1])sc++;else b.classList.add('no');document.getElementById('nx').innerHTML='<button class="btn">'+(i==14?'Finish':'Next')+'</button>';document.querySelector('#nx button').onclick=()=>{i++;show()}})}
 intro();
 </script>  <script src="assets/motion.js" defer></script>
+<script src="assets/library.js" defer></script>
 </body></html>
