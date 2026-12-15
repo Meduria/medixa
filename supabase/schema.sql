@@ -66,13 +66,19 @@ alter table public.entitlements enable row level security;
 alter table public.learning_items enable row level security;
 
 -- Public can see active product descriptions/prices, never payment records.
+drop policy if exists "Anyone can view active products" on public.products;
+
 create policy "Anyone can view active products"
   on public.products for select
   using (active = true);
 
+drop policy if exists "Users can view their own purchases" on public.purchases;
+
 create policy "Users can view their own purchases"
   on public.purchases for select to authenticated
   using (auth.uid() = user_id);
+
+drop policy if exists "Users can view their own entitlements" on public.entitlements;
 
 create policy "Users can view their own entitlements"
   on public.entitlements for select to authenticated
@@ -98,6 +104,8 @@ $$;
 
 revoke all on function public.has_learning_access(uuid) from public;
 grant execute on function public.has_learning_access(uuid) to anon, authenticated;
+
+drop policy if exists "Published previews and entitled content are readable" on public.learning_items;
 
 create policy "Published previews and entitled content are readable"
   on public.learning_items for select
