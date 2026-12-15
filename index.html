@@ -75,7 +75,9 @@
   .topbar nav a.current{ color:var(--ink); border-color:var(--cherry); }
 
   @media (max-width:720px){
-    .topbar nav{ display:none; }
+    .topbar{align-items:flex-start;gap:16px;flex-direction:column;padding:18px 20px}
+    .topbar nav{display:flex;gap:18px;max-width:100%;overflow-x:auto;padding:4px 0 8px}
+    .topbar nav a{white-space:nowrap;font-size:13px}
   }
 
   /* ---------- hero ---------- */
@@ -106,6 +108,14 @@
     max-width:48ch;
     margin:0;
   }
+
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+  .hero-action{display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border:1px solid var(--cherry);text-decoration:none;font-size:13px;font-weight:600}
+  .hero-action.primary{background:var(--cherry);color:#fff}
+  .hero-action.secondary{color:var(--cherry);background:transparent}
+  .hero-action:hover{transform:translateY(-1px)}
+  .value-strip{max-width:var(--max-w);margin:0 auto;padding:18px 24px;display:flex;flex-wrap:wrap;gap:10px 28px;border-bottom:1px solid var(--line);color:var(--stone);font-size:12px}
+  .value-strip span:before{content:"—";color:var(--cherry);margin-right:8px}
 
   /* ---------- filter bar ---------- */
   .catalog{
@@ -330,7 +340,7 @@
     <nav>
       <a href="#top" class="current">Home</a>
       <a href="#catalog">Catalog</a>
-      <a href="#articles">Articles</a>
+      <a href="#catalog">Articles</a>
       <a href="premium.html">Premium</a>
     </nav>
   </header>
@@ -339,9 +349,16 @@
     <div class="fade-in">
       <h1><em>Medixa,</em></h1>
       <h1>Study medicine like it's meant to be studied.</h1>
-      <p class="lede">One place for your courses, articles, and notes — organized like a curriculum, not a blog.</p>
+      <p class="lede">A focused study library for medical students: structured revision, clear explanations, and question banks built around the way you learn.</p>
+      <div class="hero-actions">
+        <a class="hero-action primary" href="#catalog">Explore the library <span aria-hidden="true">&nbsp;→</span></a>
+        <a class="hero-action secondary" href="premium.html">Compare Free &amp; Premium</a>
+      </div>
     </div>
   </section>
+  <div class="value-strip" aria-label="Medixa learning features">
+    <span>Start with free resources</span><span>Practice with MCQs</span><span>Study at your own pace</span>
+  </div>
 
   <section class="catalog" id="catalog">
     <div class="catalog-head">
@@ -349,8 +366,8 @@
       <div class="filters" role="tablist" aria-label="Filter catalog by type">
         <button class="active" data-filter="all" role="tab" aria-selected="true">All</button>
         <button data-filter="courses" role="tab" aria-selected="false">Courses</button>
-        <button data-filter="articles" role="tab" id="articles" aria-selected="false">Articles</button>
-        <button data-filter="MCQ banks" role="tab" id="MCQ bank" aria-selected="false">MCQ banks</button>
+        <button data-filter="articles" role="tab" aria-selected="false">Articles</button>
+        <button data-filter="mcq-banks" role="tab" aria-selected="false">MCQ banks</button>
         <!--<button data-filter="other" role="tab" aria-selected="false">Other</button>-->
       </div>
     </div>
@@ -376,7 +393,7 @@
           <span class="status">Start the course</span>
         </div>
       </a>
-<a href="IHB-q-bank.html" class="card is-live" data-category="MCQ bank">
+<a href="IHB-q-bank.html" class="card is-live" data-category="mcq-banks">
         <div>
           <h3>IHB MCQ Bank</h3>
           <p>500 hundred MCQs that cover the standard and the most taught knowlege of IHB module globally</p>
