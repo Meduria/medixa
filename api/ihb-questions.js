@@ -7,7 +7,6 @@ async function supabaseGet(path, token) {
     headers: {
       apikey: SERVICE_ROLE_KEY,
       Authorization: `Bearer ${SERVICE_ROLE_KEY}`,
-      ...(token ? { 'X-User-Authorization': `Bearer ${token}` } : {})
     }
   });
   if (!response.ok) throw new Error(`Supabase query failed: ${response.status}`);
