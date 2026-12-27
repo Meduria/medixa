@@ -3,7 +3,7 @@
 // KASHIER_SECRET_KEY, KASHIER_PAYMENT_API_KEY, KASHIER_MERCHANT_ID,
 // MEDIXA_BASE_URL. Use Kashier TEST credentials until fully verified.
 const { randomUUID } = require('node:crypto');
-const { applySecurityHeaders, rateLimit } = require('./_security');
+const { applySecurityHeaders, rateLimit } = require('../lib/security');
 
 const supabaseUrl = process.env.SUPABASE_URL;
 const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
