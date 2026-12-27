@@ -388,14 +388,15 @@
   <section class="catalog" id="catalog">
     <div class="catalog-head">
       <h2>The catalog</h2>
-      <div class="filters" role="tablist" aria-label="Filter catalog by type">
-        <button class="active" data-filter="all" role="tab" aria-selected="true">All</button>
-        <button data-filter="courses" role="tab" aria-selected="false">Courses</button>
-        <button data-filter="articles" role="tab" aria-selected="false">Articles</button>
-        <button data-filter="mcq-banks" role="tab" aria-selected="false">MCQ banks</button>
+      <div class="filters" role="group" aria-label="Filter catalog by type">
+        <button class="active" data-filter="all" type="button" aria-pressed="true">All</button>
+        <button data-filter="courses" type="button" aria-pressed="false">Courses</button>
+        <button data-filter="articles" type="button" aria-pressed="false">Articles</button>
+        <button data-filter="mcq-banks" type="button" aria-pressed="false">MCQ banks</button>
         <!--<button data-filter="other" role="tab" aria-selected="false">Other</button>-->
       </div>
     </div>
+      <p class="filter-status" id="filter-status" aria-live="polite" aria-atomic="true">Showing all resources</p>
 
     <div class="grid" id="grid">
       <a href="histology-revision.html" class="card is-live" data-category="courses">
@@ -557,27 +558,29 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0"></script>
 <script>
   const buttons = document.querySelectorAll('.filters button');
-  const cards = document.querySelectorAll('.card');
+  const cards = document.querySelectorAll('#grid > .card');
   const empty = document.getElementById('empty');
+  const status = document.getElementById('filter-status');
 
-  buttons.forEach(btn => {
-    btn.addEventListener('click', () => {
-      buttons.forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected','false'); });
-      btn.classList.add('active');
-      btn.setAttribute('aria-selected','true');
-
-      const filter = btn.dataset.filter;
-      let visibleCount = 0;
-
-      cards.forEach(card => {
-        const match = filter === 'all' || card.dataset.category === filter;
-        card.classList.toggle('is-hidden', !match);
-        if (match) visibleCount++;
-      });
-
-      empty.classList.toggle('show', visibleCount === 0);
+  function applyFilter(filter) {
+    buttons.forEach(button => {
+      const selected = button.dataset.filter === filter;
+      button.classList.toggle('active', selected);
+      button.setAttribute('aria-pressed', String(selected));
     });
-  });
+    let visibleCount = 0;
+    cards.forEach(card => {
+      const visible = filter === 'all' || card.dataset.category === filter;
+      card.hidden = !visible;
+      if (visible) visibleCount++;
+    });
+    empty.classList.toggle('show', visibleCount === 0);
+    status.textContent = visibleCount
+      ? `Showing ${visibleCount} ${visibleCount === 1 ? 'resource' : 'resources'}`
+      : 'No resources in this category yet.';
+  }
+  buttons.forEach(button => button.addEventListener('click', () => applyFilter(button.dataset.filter)));
+  applyFilter('all');
 </script>
 
 
