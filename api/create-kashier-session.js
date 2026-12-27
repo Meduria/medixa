@@ -3,6 +3,7 @@
 // KASHIER_SECRET_KEY, KASHIER_PAYMENT_API_KEY, KASHIER_MERCHANT_ID,
 // MEDIXA_BASE_URL. Use Kashier TEST credentials until fully verified.
 const { randomUUID } = require('node:crypto');
+const { applySecurityHeaders, rateLimit } = require('./_security');
 
 const supabaseUrl = process.env.SUPABASE_URL;
 const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -23,7 +24,7 @@ async function db(path, options = {}) {
 }
 
 module.exports = async function handler(req, res) {
-  res.setHeader('Cache-Control', 'no-store');
+  applySecurityHeaders(res);
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
 
   const required = ['SUPABASE_URL','SUPABASE_SERVICE_ROLE_KEY','KASHIER_SECRET_KEY','KASHIER_PAYMENT_API_KEY','KASHIER_MERCHANT_ID','MEDIXA_BASE_URL'];
@@ -37,6 +38,8 @@ module.exports = async function handler(req, res) {
     });
     if (!auth.ok) return res.status(401).json({ error: 'Your session has expired. Sign in again.' });
     const user = await auth.json();
+    const allowed = await rateLimit({ req, route: 'create-checkout', limit: 5, windowSeconds: 600, identity: user.id });
+    if (!allowed) return res.status(429).setHeader('Retry-After', '600').json({ error: 'Too many checkout attempts. Please try again in ten minutes.' });
 
     const products = await db('products?slug=eq.ihb-q-bank&active=eq.true&select=id,name,price_egp');
     if (!products.length) return res.status(404).json({ error: 'IHB purchase is not available.' });
