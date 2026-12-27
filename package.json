@@ -3,8 +3,11 @@
   "private": true,
   "version": "1.0.0",
   "description": "Medixa medical learning platform",
-  "engines": { "node": ">=18" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
-    "migrate:ihb": "node scripts/migrate-ihb-from-github.js"
+    "migrate:ihb": "node scripts/migrate-ihb-from-github.js",
+    "check:syntax": "node --check api/_security.js && node --check api/ihb-questions.js && node --check api/create-kashier-session.js && node --check api/kashier-webhook.js && node --check scripts/migrate-ihb-from-github.js"
   }
 }
