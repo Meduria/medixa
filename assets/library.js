@@ -83,3 +83,17 @@
  }
  paint();
 })();
+
+/* Keyboard skip link and current-page feedback. */
+(() => {
+ const path=location.pathname.split('/').pop()||'index.html';
+ const skip=document.createElement('a');
+ skip.className='mx-skip-link';skip.href=path==='index.html'?'#catalog':'#main-content';skip.textContent='Skip to main content';
+ document.body.insertBefore(skip,document.body.firstElementChild);
+ const target=document.querySelector('main')||document.querySelector('article')||document.querySelector('.catalog');
+ if(target&&!target.id)target.id='main-content';
+ document.querySelectorAll('header nav a,.header-nav a,[data-medixa-global-nav] .mx-links a').forEach(a=>{
+  const href=a.getAttribute('href')||'';const dest=href.split('#')[0].split('/').pop();
+  if(dest&&dest===path){a.setAttribute('aria-current','page');a.classList.add('mx-current')}
+ });
+})();
