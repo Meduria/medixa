@@ -9,14 +9,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --off-white:      #FAF6F0;
+    --off-white:      #F5F7FA;
     --off-white-2:    #F1E8DA;
-    --cherry:         #9C1F3B;
-    --cherry-bright:  #C8283F;
-    --cherry-wash:    #F6E4E7;
-    --ink:            #241E18;
-    --stone:          #766B5F;
-    --line:           #E3D7C3;
+    --cherry:         #2563EB;
+    --cherry-bright:  #1D4ED8;
+    --cherry-wash:    #EAF2FF;
+    --ink:            #172334;
+    --stone:          #64748B;
+    --line:           #DCE4EE;
     --radius-card:    3px;
     --max-w:          1120px;
   }
@@ -263,7 +263,7 @@
   .card.is-live:hover{
     background:var(--cherry-wash);
     transform:translateY(-2px);
-    box-shadow:0 8px 20px -12px rgba(156,31,59,0.45);
+    box-shadow:0 8px 20px -12px rgba(37,99,235,0.45);
   }
   .card.is-live .status{ color:var(--cherry); }
   .card.is-live .status::after{
@@ -285,8 +285,8 @@
       -45deg,
       transparent,
       transparent 10px,
-      rgba(36,30,24,0.02) 10px,
-      rgba(36,30,24,0.02) 20px
+      rgba(23,35,52,0.02) 10px,
+      rgba(23,35,52,0.02) 20px
     );
     pointer-events:none;
   }
@@ -326,7 +326,7 @@
   .account-trigger{appearance:none;border:1px solid var(--cherry);background:var(--cherry);color:#fff;padding:9px 15px;font:600 12px Inter,sans-serif;cursor:pointer}
   .account-trigger:hover{background:var(--cherry-bright)}
   .account-modal[hidden]{display:none}
-  .account-modal{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:20px;background:rgba(25,19,17,.58);backdrop-filter:blur(5px)}
+  .account-modal{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:20px;background:rgba(23,35,52,.58);backdrop-filter:blur(5px)}
   .account-dialog{position:relative;width:min(100%,440px);background:var(--off-white);border:1px solid var(--line);padding:34px;box-shadow:0 24px 80px #0003;animation:fadeUp .2s ease both}
   .modal-close{position:absolute;right:16px;top:13px;border:0;background:none;color:var(--stone);font-size:25px;cursor:pointer}
   .modal-kicker{margin:0 0 8px;color:var(--cherry);font:italic 15px Newsreader,serif}
