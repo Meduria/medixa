@@ -71,7 +71,8 @@ footer{color:var(--mx-muted)}
   .header-nav{gap:12px;flex-wrap:wrap}
 }
 @media(max-width:520px){
-  :where(.layout,.plans,.grid,.card-grid){grid-template-columns:minmax(0,1fr)}
+  :where(.layout,.plans,.card-grid){grid-template-columns:minmax(0,1fr)}
+  .grid{grid-template-columns:minmax(0,1fr)}
   .stat,.wide,.side,.full{grid-column:1/-1}
   :where(.stat-row,.hero-actions,.timer-controls){flex-wrap:wrap}
   :where(main,.wrap){padding-left:16px;padding-right:16px}
