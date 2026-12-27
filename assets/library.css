@@ -1,12 +1,12 @@
 /* MEDIXA UNIFIED LIBRARY DESIGN SYSTEM
-   Friendly, gamified learning UI with a distinctive burgundy identity.
+   Friendly, gamified learning UI with a calm blue technical identity.
    Shared across every page; content and learning logic remain untouched. */
 :root{
- --mx-wine:#762238;--mx-wine-dark:#4b1425;--mx-berry:#a83250;--mx-rose:#f7e8ec;
- --mx-cream:#fbf7ef;--mx-paper:#fffefa;--mx-ink:#30232a;--mx-muted:#796b70;
- --mx-line:#eadde0;--mx-gold:#e9bb58;--mx-green:#38865d;
- --mx-shadow:0 3px 0 rgba(77,24,41,.10),0 10px 28px rgba(77,24,41,.06);
- --mx-shadow-hover:0 5px 0 rgba(77,24,41,.10),0 16px 34px rgba(77,24,41,.10);
+ --mx-wine:#2563EB;--mx-wine-dark:#173B63;--mx-berry:#1D4ED8;--mx-rose:#EAF2FF;
+ --mx-cream:#F5F7FA;--mx-paper:#FFFFFF;--mx-ink:#172334;--mx-muted:#64748B;
+ --mx-line:#DCE4EE;--mx-gold:#60A5FA;--mx-green:#16805D;
+ --mx-shadow:0 3px 0 rgba(23,59,99,.10),0 10px 28px rgba(23,59,99,.06);
+ --mx-shadow-hover:0 5px 0 rgba(23,59,99,.10),0 16px 34px rgba(23,59,99,.10);
  --mx-radius:22px;--mx-pill:999px;
 }
 html{scroll-behavior:smooth;background:var(--mx-cream)}
@@ -15,7 +15,7 @@ h1,h2,h3,h4{color:var(--mx-wine-dark)}
 a{color:var(--mx-wine)}
 /* Consistent navigation and page identity */
 header,.topbar,.site-header,nav{font-family:Inter,system-ui,sans-serif}
-header.topbar,.topbar,.site-header{border-bottom:1px solid var(--mx-line);box-shadow:0 2px 12px rgba(77,24,41,.04)}
+header.topbar,.topbar,.site-header{border-bottom:1px solid var(--mx-line);box-shadow:0 2px 12px rgba(23,59,99,.04)}
 header.topbar,header.site-header,.site-header{background:var(--mx-wine-dark)!important;color:#fff}
 header.topbar a,header.site-header a,.site-header a{color:#fff}
 nav{gap:10px}
@@ -35,10 +35,10 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--mx-rose)!importa
 }
 .card:hover,.course-card:hover,.article-card:hover,.resource-card:hover,.lesson-card:hover,.topic-card:hover,.module-card:hover{transform:translateY(-3px);box-shadow:var(--mx-shadow-hover)!important}
 hr{border:0;border-top:1px solid var(--mx-line)}
-/* Hero sections become one recognizable burgundy learning banner */
+/* Hero sections become one recognizable blue learning banner */
 .hero,.hero-section,.page-hero{border-radius:0 0 30px 30px;overflow:hidden}
 .hero h1,.hero h2,.hero h3,.hero p,.hero-section h1,.hero-section h2,.hero-section p{color:inherit}
-.hero,.hero-section{box-shadow:0 8px 24px rgba(77,24,41,.10)}
+.hero,.hero-section{box-shadow:0 8px 24px rgba(23,59,99,.10)}
 /* Progress, badges, chips and category tags */
 .progress,.progress-bar,.progress-track{border-radius:var(--mx-pill);overflow:hidden}
 .progress-bar,.progress-fill{background:var(--mx-green)}
@@ -47,7 +47,7 @@ hr{border:0;border-top:1px solid var(--mx-line)}
 .correct,.success,.is-correct{color:var(--mx-green)}
 /* Account modal and overlays */
 .account-modal,.modal,.overlay{backdrop-filter:blur(7px)}
-.account-dialog,.modal-content{border-radius:26px!important;box-shadow:0 24px 80px rgba(45,12,26,.24)!important}
+.account-dialog,.modal-content{border-radius:26px!important;box-shadow:0 24px 80px rgba(23,59,99,.24)!important}
 footer{color:var(--mx-muted)}
 img{max-width:100%}
 :focus-visible{outline:3px solid var(--mx-gold);outline-offset:3px}
