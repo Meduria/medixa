@@ -1,8 +1,9 @@
 // Vercel serverless endpoint. Never expose SUPABASE_SERVICE_ROLE_KEY to the browser.
+const { applySecurityHeaders, rateLimit } = require('./_security');
 const SUPABASE_URL = process.env.SUPABASE_URL;
 const SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
-async function supabaseGet(path, token) {
+async function supabaseGet(path) {
   const response = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
     headers: {
       apikey: SERVICE_ROLE_KEY,
@@ -14,7 +15,7 @@ async function supabaseGet(path, token) {
 }
 
 module.exports = async function handler(req, res) {
-  res.setHeader('Cache-Control', 'no-store, max-age=0');
+  applySecurityHeaders(res);
   res.setHeader('Vary', 'Authorization');
   if (req.method !== 'GET') return res.status(405).json({ error: 'Method not allowed' });
   if (!SUPABASE_URL || !SERVICE_ROLE_KEY) {
@@ -22,6 +23,8 @@ module.exports = async function handler(req, res) {
   }
 
   try {
+    const allowed = await rateLimit({ req, route: 'ihb-questions', limit: 30, windowSeconds: 60 });
+    if (!allowed) return res.status(429).setHeader('Retry-After', '60').json({ error: 'Too many requests. Please wait a minute and try again.' });
     const authHeader = req.headers.authorization || '';
     const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7) : null;
     let user = null;
