@@ -7,8 +7,6 @@ button:active,[role="button"]:active,input[type="button"]:active,input[type="sub
 @media(hover:hover){
  button:not(:disabled):hover,[role="button"]:not([aria-disabled="true"]):hover,input[type="button"]:not(:disabled):hover,input[type="submit"]:not(:disabled):hover{filter:brightness(1.035)}
 }
-.mx-ripple{position:absolute;z-index:0;pointer-events:none;border-radius:50%;background:currentColor;opacity:.12;transform:translate(-50%,-50%) scale(0);animation:mx-liquid-ripple 520ms var(--mx-ease) forwards}
-@keyframes mx-liquid-ripple{0%{transform:translate(-50%,-50%) scale(0);opacity:.16}70%{opacity:.08}100%{transform:translate(-50%,-50%) scale(22);opacity:0}}
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
