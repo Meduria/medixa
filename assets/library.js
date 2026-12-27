@@ -39,3 +39,33 @@
   setTimeout(()=>{const d=read();d.quizzes=d.quizzes||{};const q=d.quizzes[path]||{title,answered:0,correct:0};q.answered=(q.answered||0)+1;if(choice.classList.contains('correct')||choice.classList.contains('ok'))q.correct=(q.correct||0)+1;d.quizzes[path]=q;save(d)},80);
  });
 })();
+
+/* Appearance preference is shared across every Medixa page. */
+(() => {
+ const root=document.documentElement;
+ const key='medixa_theme_preference';
+ const stored=()=>{try{return localStorage.getItem(key)}catch(_){return null}};
+ const preferred=stored();
+ const initial=preferred==='dark'||preferred==='light'?preferred:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+ root.dataset.theme=initial;
+ const icon=(dark)=>dark
+  ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>'
+  : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/></svg>';
+ const page=location.pathname.split('/').pop()||'index.html';
+ if(page==='index.html')document.body.dataset.medixaPage='home';
+ const host=document.querySelector('.topbar nav')||document.querySelector('[data-medixa-global-nav] .mx-links')||document.querySelector('header nav')||document.querySelector('header')||document.body;
+ if(!document.getElementById('medixa-theme-toggle')){
+  const button=document.createElement('button');
+  button.id='medixa-theme-toggle';button.type='button';
+  button.setAttribute('aria-label','Switch color theme');
+  button.addEventListener('click',()=>{
+   const next=root.dataset.theme==='dark'?'light':'dark';
+   root.dataset.theme=next;
+   try{localStorage.setItem(key,next)}catch(_){}
+   paint();
+  });
+  host.append(button);
+  function paint(){const dark=root.dataset.theme==='dark';button.innerHTML=icon(dark)+'<span>'+(dark?'Bright mode':'Dark mode')+'</span>';button.setAttribute('aria-pressed',String(dark));button.title=dark?'Switch to bright mode':'Switch to dark mode'}
+  paint();
+ }
+})();
