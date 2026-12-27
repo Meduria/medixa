@@ -323,3 +323,21 @@ html[data-theme="dark"] :where(.panel,.setup-panel,.question-card,.results-panel
   background-color:var(--mx-white);
   color:var(--mx-ink);
 }
+
+
+/* Interaction refinements: predictable filtering and clear focus. */
+.card[hidden]{display:none!important}
+.filter-status{margin:10px 0 0;color:var(--mx-muted);font-size:12px;min-height:1.5em}
+body[data-medixa-page="home"] .filters{flex-wrap:wrap}
+body[data-medixa-page="home"] .filters button{min-height:40px;padding:8px 14px}
+#topic-chips .chip:focus-visible,#length-chips .chip:focus-visible{outline-offset:3px}
+#q-text:focus{outline:3px solid var(--mx-sky);outline-offset:5px;border-radius:4px}
+#quiz-progress{overflow:hidden}
+@media(max-width:600px){
+ body[data-medixa-page="home"] .topbar nav{gap:12px}
+ body[data-medixa-page="home"] .topbar nav a{padding:8px 0}
+ body[data-medixa-page="home"] .filters{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ body[data-medixa-page="home"] .filters button{width:100%;white-space:normal}
+ body:has(.question-card) .quiz-actions{gap:10px;flex-wrap:wrap}
+ body:has(.question-card) .quiz-actions button{flex:1 1 140px}
+}
