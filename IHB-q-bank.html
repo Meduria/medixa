@@ -283,11 +283,11 @@ a:hover{text-decoration:underline;}
 
 <header class="site-header">
   <div class="header-inner">
-    <a href="../index.html" class="brand">
+    <a href="index.html" class="brand">
       <span class="brand-word">Medixa</span>
     </a>
     <nav class="header-nav">
-      <a href="../index.html">Go back to catalog &rarr;</a>
+      <a href="index.html">Go back to catalog &rarr;</a>
     </nav>
   </div>
 </header>
@@ -325,20 +325,20 @@ a:hover{text-decoration:underline;}
       <p class="panel-note">Pick a topic and a length, then start. Your score and any missed questions are tracked as you go.</p>
 
       <div class="field-group">
-        <label class="field-label">Topic</label>
-        <div class="chip-row" id="topic-chips">
-          <button class="chip is-active" data-topic="All">All Topics</button>
+        <div class="field-label" id="topic-label">Topic</div>
+        <div class="chip-row" id="topic-chips" role="group" aria-labelledby="topic-label">
+          <button class="chip is-active" type="button" aria-pressed="true" data-topic="All">All Topics</button>
         </div>
       </div>
 
       <div class="field-group">
-        <label class="field-label">Session length</label>
-        <div class="chip-row" id="length-chips">
+        <div class="field-label" id="length-label">Session length</div>
+        <div class="chip-row" id="length-chips" role="group" aria-labelledby="length-label">
           <button class="chip" data-len="10">10</button>
-          <button class="chip is-active" data-len="25">25</button>
-          <button class="chip" data-len="50">50</button>
-          <button class="chip" data-len="100">100</button>
-          <button class="chip" data-len="all">All available</button>
+          <button class="chip is-active" type="button" aria-pressed="true" data-len="25">25</button>
+          <button class="chip" type="button" aria-pressed="false" data-len="50">50</button>
+          <button class="chip" type="button" aria-pressed="false" data-len="100">100</button>
+          <button class="chip" type="button" aria-pressed="false" data-len="all">All available</button>
         </div>
       </div>
 
@@ -348,18 +348,18 @@ a:hover{text-decoration:underline;}
 
   <section class="quiz-panel" id="quiz-panel" hidden>
     <div class="quiz-top">
-      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+      <div class="progress-track" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="quiz-progress"><div class="progress-fill" id="progress-fill"></div></div>
       <div class="quiz-meta">
-        <span id="q-position">Question 1 of 25</span>
+        <span id="q-position" aria-live="polite" aria-atomic="true">Question 1 of 25</span>
         <span id="q-score">Score: 0</span>
       </div>
     </div>
 
     <div class="question-card">
       <p class="q-category" id="q-category">Organ Systems</p>
-      <h2 class="q-text" id="q-text">Question text goes here</h2>
+      <h2 class="q-text" id="q-text" tabindex="-1">Question text goes here</h2>
       <div class="options" id="options-wrap"></div>
-      <div class="explanation" id="explanation" hidden></div>
+      <div class="explanation" id="explanation" role="status" aria-live="polite" hidden></div>
       <div class="quiz-actions">
         <button class="btn-ghost" id="quit-btn">End session</button>
         <button class="btn-primary" id="next-btn" disabled>Next question</button>
@@ -486,16 +486,16 @@ function shuffle(arr){
 
 document.getElementById('topic-chips').addEventListener('click', e => {
   if(!e.target.classList.contains('chip')) return;
-  [...topicChipsWrap.children].forEach(c => c.classList.remove('is-active'));
-  e.target.classList.add('is-active');
+  [...topicChipsWrap.children].forEach(c => {c.classList.remove('is-active');c.setAttribute('aria-pressed','false')});
+  e.target.classList.add('is-active');e.target.setAttribute('aria-pressed','true');
   state.topic = e.target.dataset.topic;
 });
 
 document.getElementById('length-chips').addEventListener('click', e => {
   if(!e.target.classList.contains('chip')) return;
   const wrap = document.getElementById('length-chips');
-  [...wrap.children].forEach(c => c.classList.remove('is-active'));
-  e.target.classList.add('is-active');
+  [...wrap.children].forEach(c => {c.classList.remove('is-active');c.setAttribute('aria-pressed','false')});
+  e.target.classList.add('is-active');e.target.setAttribute('aria-pressed','true');
   state.length = e.target.dataset.len;
 });
 
@@ -521,11 +521,11 @@ async function loadQuestions(){
     if(!response.ok) throw new Error(payload.error||'Unable to load questions.');
     QUESTIONS.splice(0,QUESTIONS.length,...payload.questions);
     const selectedTopic=state.topic;
-    topicChipsWrap.innerHTML='<button class="chip '+(selectedTopic==='All'?'is-active':'')+'" data-topic="All">All Topics</button>';
+    topicChipsWrap.innerHTML='<button type="button" class="chip '+(selectedTopic==='All'?'is-active':'')+'" aria-pressed="'+(selectedTopic==='All')+'" data-topic="All">All Topics</button>';
     [...new Set(QUESTIONS.map(q=>q.category))].sort().forEach(cat=>{
       const btn=document.createElement('button');
-      btn.className='chip'+(selectedTopic===cat?' is-active':'');
-      btn.dataset.topic=cat;btn.textContent=cat;topicChipsWrap.appendChild(btn);
+      btn.type='button';btn.className='chip'+(selectedTopic===cat?' is-active':'');
+      btn.setAttribute('aria-pressed',String(selectedTopic===cat));btn.dataset.topic=cat;btn.textContent=cat;topicChipsWrap.appendChild(btn);
     });
     if(selectedTopic!=='All'&&!QUESTIONS.some(q=>q.category===selectedTopic)) state.topic='All';
     const purchaseButton=document.getElementById('purchase-btn');
@@ -570,7 +570,8 @@ async function startQuiz(){
   document.getElementById('quiz-panel').hidden = false;
 
   renderQuestion();
-  window.scrollTo({top:0, behavior:'smooth'});
+  document.getElementById('q-text').focus({preventScroll:true});
+  document.getElementById('quiz-panel').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
 }
 
 function renderQuestion(){
@@ -578,7 +579,9 @@ function renderQuestion(){
   const q = state.pool[state.index];
   document.getElementById('q-position').textContent = `Question ${state.index+1} of ${total}`;
   document.getElementById('q-score').textContent = `Score: ${state.score}`;
-  document.getElementById('progress-fill').style.width = `${((state.index)/total)*100}%`;
+  const progressPct=Math.round((state.index/total)*100);
+  document.getElementById('progress-fill').style.width = `${progressPct}%`;
+  document.getElementById('quiz-progress').setAttribute('aria-valuenow',String(progressPct));
 
   document.getElementById('q-category').textContent = q.category;
   document.getElementById('q-text').textContent = q.q;
@@ -627,6 +630,7 @@ document.getElementById('next-btn').addEventListener('click', () => {
   if(state.index < state.pool.length - 1){
     state.index++;
     renderQuestion();
+    document.getElementById('q-text').focus({preventScroll:true});
   } else {
     finishQuiz(false);
   }
@@ -676,13 +680,16 @@ function finishQuiz(early){
       missedWrap.appendChild(div);
     });
   }
-  window.scrollTo({top:0, behavior:'smooth'});
+  document.getElementById('results-heading').setAttribute('tabindex','-1');
+  document.getElementById('results-heading').focus({preventScroll:true});
+  window.scrollTo({top:0, behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
 }
 
 function backToSetup(){
   document.getElementById('quiz-panel').hidden = true;
   document.getElementById('setup-panel').hidden = false;
-  window.scrollTo({top:0, behavior:'smooth'});
+  document.querySelector('#setup-panel h2').focus?.({preventScroll:true});
+  window.scrollTo({top:0, behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
 }
 
 </script>
