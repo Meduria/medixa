@@ -9,16 +9,16 @@
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --off-white:      #FAF6F0;
+    --off-white:      #F5F7FA;
     --off-white-2:    #F1E8DA;
-    --cherry:         #9C1F3B;
-    --cherry-bright:  #C8283F;
-    --cherry-wash:    #F6E4E7;
-    --gold:           #B5892A;
-    --gold-wash:      #F7EFDC;
-    --ink:            #241E18;
-    --stone:          #766B5F;
-    --line:           #E3D7C3;
+    --cherry:         #2563EB;
+    --cherry-bright:  #1D4ED8;
+    --cherry-wash:    #EAF2FF;
+    --gold:           #2563EB;
+    --gold-wash:      #EAF2FF;
+    --ink:            #172334;
+    --stone:          #64748B;
+    --line:           #DCE4EE;
     --radius-card:    3px;
     --max-w:          1160px;
   }
@@ -89,10 +89,10 @@
     cursor:pointer; padding:0; transition:transform 0.15s ease, background 0.15s ease, opacity 0.15s ease;
   }
   .hotspot::after{ content:""; position:absolute; inset:0; border-radius:50%; animation:pulse 2.4s ease-out infinite; }
-  @keyframes pulse{ 0%{ box-shadow:0 0 0 0 rgba(156,31,59,0.4); } 100%{ box-shadow:0 0 0 10px rgba(156,31,59,0); } }
+  @keyframes pulse{ 0%{ box-shadow:0 0 0 0 rgba(37,99,235,0.4); } 100%{ box-shadow:0 0 0 10px rgba(37,99,235,0); } }
   .hotspot:hover{ transform:scale(1.35); }
   .hotspot.active{ background:var(--gold); transform:scale(1.5); z-index:5; }
-  .hotspot.active::after{ animation:none; box-shadow:0 0 0 5px rgba(181,137,42,0.28); }
+  .hotspot.active::after{ animation:none; box-shadow:0 0 0 5px rgba(37,99,235,0.28); }
   .hotspot.dim{ opacity:0.14; pointer-events:none; }
   .hotspot.dim::after{ display:none; }
 
@@ -219,8 +219,8 @@
           <svg viewBox="0 0 400 800" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Front view of a human body in standard anatomical position, used as a base for anatomical points">
             <defs>
               <linearGradient id="skinGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#FCF4E9"/>
-                <stop offset="100%" stop-color="#E9D6B8"/>
+                <stop offset="0%" stop-color="#F5F7FA"/>
+                <stop offset="100%" stop-color="#DCE4EE"/>
               </linearGradient>
             </defs>
 
