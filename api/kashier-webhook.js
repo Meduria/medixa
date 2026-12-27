@@ -1,6 +1,6 @@
 // Kashier webhook. Grants access only after HMAC signature and amount/currency checks.
 const crypto = require('node:crypto');
-const { applySecurityHeaders } = require('./_security');
+const { applySecurityHeaders } = require('../lib/security');
 const supabaseUrl = process.env.SUPABASE_URL;
 const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 const paymentApiKey = process.env.KASHIER_PAYMENT_API_KEY;
