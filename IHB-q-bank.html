@@ -660,12 +660,19 @@ function finishQuiz(early){
     state.missed.forEach(m => {
       const div = document.createElement('div');
       div.className = 'missed-item';
-      div.innerHTML = `
-        <div class="m-q">${m.q}</div>
-        <div class="m-given">Your answer: ${m.given}</div>
-        <div class="m-correct">Correct answer: ${m.correct}</div>
-        <div class="m-exp">${m.exp}</div>
-      `;
+      const question = document.createElement('div');
+      question.className = 'm-q';
+      question.textContent = m.q;
+      const given = document.createElement('div');
+      given.className = 'm-given';
+      given.textContent = 'Your answer: ' + m.given;
+      const correct = document.createElement('div');
+      correct.className = 'm-correct';
+      correct.textContent = 'Correct answer: ' + m.correct;
+      const explanation = document.createElement('div');
+      explanation.className = 'm-exp';
+      explanation.textContent = m.exp;
+      div.append(question, given, correct, explanation);
       missedWrap.appendChild(div);
     });
   }
