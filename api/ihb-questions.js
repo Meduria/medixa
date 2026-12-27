@@ -1,5 +1,5 @@
 // Vercel serverless endpoint. Never expose SUPABASE_SERVICE_ROLE_KEY to the browser.
-const { applySecurityHeaders, rateLimit } = require('./_security');
+const { applySecurityHeaders, rateLimit } = require('../lib/security');
 const SUPABASE_URL = process.env.SUPABASE_URL;
 const SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
