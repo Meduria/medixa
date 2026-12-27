@@ -152,3 +152,28 @@ body[data-medixa-page="home"] .tag{color:var(--mx-blue);font-weight:700}
 html[data-theme="dark"] body[data-medixa-page="home"] .value-strip{background:var(--mx-wash)}
 html[data-theme="dark"] body[data-medixa-page="home"] .card{background:var(--mx-white);box-shadow:0 2px 12px rgba(0,0,0,.15)}
 html[data-theme="dark"] body[data-medixa-page="home"] .card.is-live:hover{background:#172943}
+
+/* Visible color-mode switch */
+#medixa-theme-toggle{
+ display:inline-flex!important;align-items:center;justify-content:center;gap:7px;
+ flex:0 0 auto;min-height:36px;padding:6px 9px!important;margin-left:10px;
+ border:1px solid var(--mx-line)!important;border-radius:999px!important;
+ background:var(--mx-white)!important;color:var(--mx-ink)!important;
+ font:600 11px/1 Inter,system-ui,sans-serif!important;cursor:pointer;
+ white-space:nowrap;box-shadow:0 1px 3px rgba(15,35,65,.06);
+}
+#medixa-theme-toggle .mx-theme-track{
+ width:38px;height:22px;padding:2px;display:inline-flex;align-items:center;
+ border-radius:999px;background:#CBD5E1;transition:background .2s ease;
+}
+#medixa-theme-toggle .mx-theme-knob{
+ width:18px;height:18px;display:block;border-radius:50%;
+ background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);
+ transition:transform .2s ease;
+}
+html[data-theme="dark"] #medixa-theme-toggle .mx-theme-track{background:#2563EB}
+#medixa-theme-toggle:focus-visible{outline:3px solid var(--mx-sky);outline-offset:3px}
+@media(max-width:760px){
+ #medixa-theme-toggle{margin:4px 0 0 0!important}
+ .topbar nav #medixa-theme-toggle{margin-left:0!important}
+}
