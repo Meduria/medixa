@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Medixa — Study medicine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --off-white:      #F5F7FA;
+    --off-white-2:    #EAF2FF;
+    --cherry:         #2563EB;
+    --cherry-bright:  #1D4ED8;
+    --cherry-wash:    #EAF2FF;
+    --ink:            #172334;
+    --stone:          #64748B;
+    --line:           #DCE4EE;
+    --radius-card:    3px;
+    --max-w:          1120px;
+  }
+
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *{ animation-duration:0.001ms !important; transition-duration:0.001ms !important; }
+  }
+
+  body{
+    margin:0;
+    background:var(--off-white);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a{ color:inherit; }
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    max-width:var(--max-w);
+    margin:0 auto;
+    padding:28px 24px 20px;
+  }
+  .wordmark{
+    font-family:'Newsreader', serif;
+    font-weight:600;
+    font-size:22px;
+    letter-spacing:0.01em;
+    text-decoration:none;
+    display:flex;
+    align-items:baseline;
+    gap:2px;
+  }
+  .wordmark .dot{ color:var(--cherry); font-size:22px; line-height:0; }
+
+  .topbar nav{
+    display:flex;
+    gap:32px;
+    font-size:14.5px;
+  }
+  .topbar nav a{
+    text-decoration:none;
+    color:var(--stone);
+    padding-bottom:3px;
+    border-bottom:1px solid transparent;
+  }
+  .topbar nav a:hover{ color:var(--ink); border-color:var(--line); }
+  .topbar nav a.current{ color:var(--ink); border-color:var(--cherry); }
+
+  @media (max-width:720px){
+    .topbar{align-items:flex-start;gap:16px;flex-direction:column;padding:18px 20px}
+    .topbar nav{display:flex;gap:18px;max-width:100%;overflow-x:auto;padding:4px 0 8px}
+    .topbar nav a{white-space:nowrap;font-size:13px}
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    max-width:var(--max-w);
+    margin:0 auto;
+    padding:44px 24px 40px;
+    border-bottom:1px solid var(--line);
+  }
+  .hero h1{
+    font-family:'Newsreader', serif;
+    font-weight:500;
+    font-size:clamp(32px, 4.5vw, 48px);
+    line-height:1.12;
+    letter-spacing:-0.01em;
+    margin:0 0 14px;
+    max-width:16ch;
+  }
+  .hero h1 em{
+    font-style:italic;
+    color:var(--cherry);
+  }
+
+  .hero p.lede{
+    font-size:16px;
+    line-height:1.55;
+    color:var(--stone);
+    max-width:48ch;
+    margin:0;
+  }
+
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+  .hero-action{display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border:1px solid var(--cherry);text-decoration:none;font-size:13px;font-weight:600}
+  .hero-action.primary{background:var(--cherry);color:#fff}
+  .hero-action.secondary{color:var(--cherry);background:transparent}
+  .hero-action:hover{transform:translateY(-1px)}
+  .value-strip{max-width:var(--max-w);margin:0 auto;padding:18px 24px;display:flex;flex-wrap:wrap;gap:10px 28px;border-bottom:1px solid var(--line);color:var(--stone);font-size:12px}
+  .value-strip span:before{content:"—";color:var(--cherry);margin-right:8px}
+
+  /* ---------- filter bar ---------- */
+  .catalog{
+    max-width:var(--max-w);
+    margin:0 auto;
+    padding:52px 24px 96px;
+  }
+
+  .catalog-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    flex-wrap:wrap;
+    gap:20px;
+    margin-bottom:32px;
+  }
+
+  .catalog-head h2{
+    font-family:'Newsreader', serif;
+    font-weight:500;
+    font-size:26px;
+    margin:0;
+  }
+
+  .filters{
+    display:flex;
+    gap:4px;
+    background:var(--off-white-2);
+    padding:4px;
+    border-radius:999px;
+    border:1px solid var(--line);
+  }
+  .filters button{
+    appearance:none;
+    border:none;
+    background:transparent;
+    font-family:'Inter', sans-serif;
+    font-size:13.5px;
+    font-weight:500;
+    color:var(--stone);
+    padding:8px 16px;
+    border-radius:999px;
+    cursor:pointer;
+    transition:background 0.18s ease, color 0.18s ease;
+  }
+  .filters button:hover{ color:var(--ink); }
+  .filters button.active{
+    background:var(--ink);
+    color:var(--off-white);
+  }
+  .filters button:focus-visible,
+  .card:focus-visible,
+  .topbar a:focus-visible{
+    outline:2px solid var(--cherry);
+    outline-offset:2px;
+  }
+
+  /* ---------- grid ---------- */
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:20px;
+  }
+  @media (max-width:900px){
+    .grid{ grid-template-columns:repeat(2, 1fr); }
+  }
+  @media (max-width:600px){
+    .grid{ grid-template-columns:1fr; }
+  }
+
+  .card{
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    min-height:210px;
+    padding:22px;
+    background:var(--off-white);
+    border:1px solid var(--line);
+    border-radius:var(--radius-card);
+    text-decoration:none;
+    color:var(--ink);
+    transition:opacity 0.22s ease, transform 0.22s ease, max-height 0.22s ease, margin 0.22s ease, padding 0.22s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    overflow:hidden;
+  }
+
+  .card.is-hidden{
+    opacity:0;
+    transform:scale(0.96);
+    max-height:0;
+    min-height:0;
+    padding-top:0;
+    padding-bottom:0;
+    border-width:0;
+    pointer-events:none;
+  }
+
+  .card .index{
+    font-family:'Newsreader', serif;
+    font-style:italic;
+    font-size:13px;
+    color:var(--stone);
+  }
+
+  .card h3{
+    font-family:'Newsreader', serif;
+    font-weight:500;
+    font-size:20px;
+    line-height:1.25;
+    margin:10px 0 8px;
+  }
+
+  .card p{
+    font-size:13.5px;
+    line-height:1.55;
+    color:var(--stone);
+    margin:0;
+  }
+
+  .card .foot{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-top:18px;
+    padding-top:14px;
+    border-top:1px solid var(--line);
+  }
+
+  .tag{
+    font-size:11.5px;
+    font-weight:500;
+    color:var(--stone);
+  }
+
+  .status{
+    font-size:13px;
+    font-weight:500;
+  }
+
+  /* live / real card */
+  .card.is-live{
+    border-color:var(--cherry);
+    box-shadow:0 1px 0 var(--cherry);
+  }
+  .card.is-live:hover{
+    background:var(--cherry-wash);
+    transform:translateY(-2px);
+    box-shadow:0 8px 20px -12px rgba(37,99,235,0.45);
+  }
+  .card.is-live .status{ color:var(--cherry); }
+  .card.is-live .status::after{
+    content:"→";
+    margin-left:4px;
+    display:inline-block;
+    transition:transform 0.18s ease;
+  }
+  .card.is-live:hover .status::after{ transform:translateX(3px); }
+
+  /* pending / placeholder cards */
+  .card.is-pending{ cursor:default; }
+  .card.is-pending .status{ color:var(--stone); }
+  .card.is-pending::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 10px,
+      rgba(23,35,52,0.02) 10px,
+      rgba(23,35,52,0.02) 20px
+    );
+    pointer-events:none;
+  }
+
+  /* ---------- empty state ---------- */
+  .empty{
+    display:none;
+    padding:60px 0;
+    text-align:center;
+    color:var(--stone);
+    font-size:14.5px;
+  }
+  .empty.show{ display:block; }
+
+  /* ---------- footer ---------- */
+  footer{
+    border-top:1px solid var(--line);
+    padding:28px 24px;
+  }
+  footer .inner{
+    max-width:var(--max-w);
+    margin:0 auto;
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:8px;
+    font-size:13px;
+    color:var(--stone);
+  }
+  footer a{
+    color:var(--cherry);
+    text-decoration:none;
+    border-bottom:1px solid transparent;
+  }
+  footer a:hover{ border-color:var(--cherry); }
+
+  .account-trigger{appearance:none;border:1px solid var(--cherry);background:var(--cherry);color:#fff;padding:9px 15px;font:600 12px Inter,sans-serif;cursor:pointer}
+  .account-trigger:hover{background:var(--cherry-bright)}
+  .account-modal[hidden]{display:none}
+  .account-modal{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:20px;background:rgba(23,35,52,.58);backdrop-filter:blur(5px)}
+  .account-dialog{position:relative;width:min(100%,440px);background:var(--off-white);border:1px solid var(--line);padding:34px;box-shadow:0 24px 80px #0003;animation:fadeUp .2s ease both}
+  .modal-close{position:absolute;right:16px;top:13px;border:0;background:none;color:var(--stone);font-size:25px;cursor:pointer}
+  .modal-kicker{margin:0 0 8px;color:var(--cherry);font:italic 15px Newsreader,serif}
+  .account-dialog h2{font:500 34px Newsreader,serif;margin:0 0 8px}
+  .modal-copy{font-size:13px;line-height:1.6;color:var(--stone);margin:0 0 22px}
+  .auth-tabs{display:flex;gap:6px;margin-bottom:18px;border-bottom:1px solid var(--line)}
+  .auth-tab{border:0;background:none;padding:10px 14px;color:var(--stone);font:600 13px Inter,sans-serif;cursor:pointer;border-bottom:2px solid transparent}
+  .auth-tab.active{color:var(--cherry);border-color:var(--cherry)}
+  .auth-form{display:grid;gap:11px}
+  .auth-form input{width:100%;padding:13px 14px;border:1px solid var(--line);background:#fff;font:14px Inter,sans-serif;outline-color:var(--cherry)}
+  .auth-submit{border:0;background:var(--cherry);color:#fff;padding:14px;font:600 13px Inter,sans-serif;cursor:pointer}
+  .auth-submit:disabled{opacity:.55;cursor:wait}
+  .auth-message{min-height:20px;margin:13px 0 0;color:var(--stone);font-size:12px;line-height:1.5}
+  .auth-message.error{color:#b42336}
+  .account-foot{margin:16px 0 0;color:var(--stone);font-size:11px;line-height:1.5}
+  body.modal-open{overflow:hidden}
+  @media(max-width:720px){.topbar nav{width:100%;align-items:center}.account-trigger{flex:0 0 auto}.account-dialog{padding:30px 22px}}
+  /* entrance */
+  .fade-in{
+    animation:fadeUp 0.6s ease both;
+  }
+  @keyframes fadeUp{
+    from{ opacity:0; transform:translateY(10px); }
+    to{ opacity:1; transform:translateY(0); }
+  }
+</style>
+  <link rel="stylesheet" href="assets/motion.css">
+<link rel="stylesheet" href="assets/library.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <a class="wordmark" href="#top">medixa<span class="dot">-</span> By Omar Momen</a>
+    <nav>
+      <a href="#top" class="current">Home</a>
+      <a href="#catalog">Catalog</a>
+      <a href="#catalog">Articles</a>
+      <a href="progress.html">Progress</a>
+      <a href="premium.html">Premium</a>
+      <button class="account-trigger" id="open-account" type="button">Sign in</button>
+    </nav>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="fade-in">
+      <h1><em>Medixa,</em></h1>
+      <h1>Study medicine like it's meant to be studied.</h1>
+      <p class="lede">A focused study library for medical students: structured revision, clear explanations, and question banks built around the way you learn.</p>
+      <div class="hero-actions">
+        <a class="hero-action primary" href="#catalog">Explore the library <span aria-hidden="true">&nbsp;→</span></a>
+        <a class="hero-action secondary" href="premium.html">Compare Free &amp; Premium</a>
+      </div>
+    </div>
+  </section>
+  <div class="value-strip" aria-label="Medixa learning features">
+    <span>Start with free resources</span><span>Practice with MCQs</span><span>Study at your own pace</span>
+  </div>
+
+  <section class="catalog" id="catalog">
+    <div class="catalog-head">
+      <h2>The catalog</h2>
+      <div class="filters" role="tablist" aria-label="Filter catalog by type">
+        <button class="active" data-filter="all" role="tab" aria-selected="true">All</button>
+        <button data-filter="courses" role="tab" aria-selected="false">Courses</button>
+        <button data-filter="articles" role="tab" aria-selected="false">Articles</button>
+        <button data-filter="mcq-banks" role="tab" aria-selected="false">MCQ banks</button>
+        <!--<button data-filter="other" role="tab" aria-selected="false">Other</button>-->
+      </div>
+    </div>
+
+    <div class="grid" id="grid">
+      <a href="histology-revision.html" class="card is-live" data-category="courses">
+        <div>
+          <h3>Histology first revison</h3>
+          <p>a histology fast revision : Microtechniques · Stains · Microscopes · Cell Organelles  (IHB)</p>
+        </div>
+        <div class="foot">
+          <span class="tag">Course</span>
+          <span class="status">Start the course</span>
+        </div>
+      </a>
+      <a href="physiology-first-revision.html" class="card is-live" data-category="courses">
+        <div>
+          <h3>Physiology first revison</h3>
+          <p>a fast revision : homeostatsis , cell membrane , transport & pumps (IHB)</p>
+        </div>
+        <div class="foot">
+          <span class="tag">Course</span>
+          <span class="status">Start the course</span>
+        </div>
+      </a>
+<a href="IHB-q-bank.html" class="card is-live" data-category="mcq-banks">
+        <div>
+          <h3>IHB MCQ Bank</h3>
+          <p>500 hundred MCQs that cover the standard and the most taught knowlege of IHB module globally</p>
+        </div>
+        <div class="foot">
+          <span class="tag">MCQ bank</span>
+          <span class="status">Start</span>
+        </div>
+      </a>
+      <a href="IMD-q-bank.html" class="card is-live" data-category="mcq-banks">
+        <div>
+          <h3>IMD MCQ Bank</h3>
+          <p>a thousand MCQs that covers the standard and the most taught knowlege of IMD module globally</p>
+        </div>
+        <div class="foot">
+          <span class="tag">MCQ bank</span>
+          <span class="status">Start</span>
+        </div>
+      </a>
+      <a href="pre-med.html" class="card is-live" data-category="courses">
+        <span class="index">01</span>
+        <div>
+          <h3>Pre&#8209;Med Foundations</h3>
+          <p>pre-med medical course — Biochemistry, Physiology, Histology fundamentals — rebuilt for how med students actually revise.</p>
+        </div>
+        <div class="foot">
+          <span class="tag">Course</span>
+          <span class="status">Start course</span>
+        </div>
+      </a>
+
+            <div class="card is-pending" data-category="courses">
+        <span class="index">02</span>
+        <div>
+          <h3>IHB module Course</h3>
+<p>the first module (Introduction to Human Body) Course</p>
+        </div>
+        <div class="foot">
+          <span class="tag">Course</span>
+          <span class="status">Coming Soon</span>
+        </div>
+      </div>
+      
+     <a href="first-aid-course.html" class="card is-live" data-category="courses">
+        <span class="index">03</span>
+        <div>
+          <h3>first-aid Course</h3>
+          <p>First-aid Course for medical students </p>
+        </div>
+        <div class="foot">
+          <span class="tag">Course</span>
+          <span class="status">Start Course</span>
+        </div>
+</a>
+
+        <a href="anatomy.html" class="card is-live" data-category="courses">
+        <span class="index">06</span>
+        <div>
+          <h3>Anatomy Introduction</h3>
+          <p>A simplfied body systems course for first year medical students</p>
+        </div>
+        <div class="foot">
+          <span class="tag">Course & Quiz </span>
+          <span class="status">Start Course</span>
+        </div>
+</a>
+      
+      <a href="P53.html" class="card is-live" data-category="articles">
+        <span class="index">04</span>
+        <div>
+          <h3>TP53 & tumor</h3>
+          <p>a simple article about p53 and its function and mechanism</p>
+        </div>
+        <div class="foot">
+          <span class="tag">Article</span>
+          <span class="status">Start reading</span>
+      </div>
+      </a>
+      
+        <a href="ECG.html" class="card is-live" data-category="articles">
+        <span class="index">05</span>
+        <div>
+          <h3>Reading an ECG under pressure</h3>
+          <p>A field guide to the rhythms you're most likely to be quizzed on during clinical rounds.</p>
+        </div>
+        <div class="foot">
+          <span class="tag">Article</span>
+          <span class="status">Start reading</span>
+        </div>
+        </a>
+  
+      <a href="trop2.html" class="card is-live" data-category="articles">
+        <span class="index">07</span>
+        <div>
+          <h3>TROP2 in BCC</h3>
+          <p></p>
+        </div>
+        <div class="foot">
+          <span class="tag">Article</span>
+          <span class="status">Start reading</span>
+      </div>
+      </a>
+    </div>
+
+    <p class="empty" id="empty">Nothing filed under this category yet — check back soon.</p>
+  </section>
+
+  <div class="account-modal" id="account-modal" hidden>
+    <section class="account-dialog" role="dialog" aria-modal="true" aria-labelledby="account-title">
+      <button class="modal-close" id="close-account" type="button" aria-label="Close">×</button>
+      <p class="modal-kicker">Your Medixa account</p>
+      <h2 id="account-title">Welcome to Medixa.</h2>
+      <p class="modal-copy">Sign in to continue your learning, or create a free account to keep your access connected across the library.</p>
+      <div class="auth-tabs" role="tablist" aria-label="Account action">
+        <button class="auth-tab active" id="tab-signin" type="button" role="tab" aria-selected="true">Sign in</button>
+        <button class="auth-tab" id="tab-signup" type="button" role="tab" aria-selected="false">Create account</button>
+      </div>
+      <form class="auth-form" id="account-form">
+        <input id="account-email" type="email" autocomplete="email" placeholder="Email address" aria-label="Email address" required>
+        <input id="account-password" type="password" autocomplete="current-password" placeholder="Password (at least 6 characters)" aria-label="Password" minlength="6" required>
+        <button class="auth-submit" id="account-submit" type="submit">Sign in</button>
+      </form>
+      <p class="auth-message" id="account-message" role="status" aria-live="polite"></p>
+      <p class="account-foot">Creating an account is free. You can explore available free resources without purchasing anything.</p>
+    </section>
+  </div>
+
+  <footer>
+    <div class="inner">
+      <span>&copy; 2026 Medixa</span>
+      <span>Built by Omar — <a href="https://omar-momen.vercel.app" target="_blank" rel="noopener">His personal website</a></span>
+    </div>
+  </footer>
+
+<script src="supabase-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0"></script>
+<script>
+  const buttons = document.querySelectorAll('.filters button');
+  const cards = document.querySelectorAll('.card');
+  const empty = document.getElementById('empty');
+
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      buttons.forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected','false'); });
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected','true');
+
+      const filter = btn.dataset.filter;
+      let visibleCount = 0;
+
+      cards.forEach(card => {
+        const match = filter === 'all' || card.dataset.category === filter;
+        card.classList.toggle('is-hidden', !match);
+        if (match) visibleCount++;
+      });
+
+      empty.classList.toggle('show', visibleCount === 0);
+    });
+  });
+</script>
+
+
+<script>
+(() => {
+  const modal=document.getElementById('account-modal');
+  const openBtn=document.getElementById('open-account');
+  const closeBtn=document.getElementById('close-account');
+  const form=document.getElementById('account-form');
+  const message=document.getElementById('account-message');
+  const submit=document.getElementById('account-submit');
+  const signInTab=document.getElementById('tab-signin');
+  const signUpTab=document.getElementById('tab-signup');
+  let mode='signin';
+  const url=window.MEDIXA_SUPABASE_URL||'';
+  const key=window.MEDIXA_SUPABASE_ANON_KEY||'';
+  const client=(url&&key&&window.supabase)?window.supabase.createClient(url,key):null;
+
+  function setMode(next){
+    mode=next;
+    signInTab.classList.toggle('active',mode==='signin');
+    signUpTab.classList.toggle('active',mode==='signup');
+    signInTab.setAttribute('aria-selected',String(mode==='signin'));
+    signUpTab.setAttribute('aria-selected',String(mode==='signup'));
+    submit.textContent=mode==='signin'?'Sign in':'Create free account';
+    document.getElementById('account-password').autocomplete=mode==='signin'?'current-password':'new-password';
+    message.textContent='';
+    message.classList.remove('error');
+  }
+  function showModal(next='signin'){
+    setMode(next);modal.hidden=false;document.body.classList.add('modal-open');
+    window.setTimeout(()=>document.getElementById('account-email').focus(),30);
+  }
+  function hideModal(){modal.hidden=true;document.body.classList.remove('modal-open');}
+  openBtn?.addEventListener('click',()=>showModal('signin'));
+  closeBtn.addEventListener('click',hideModal);
+  modal.addEventListener('click',e=>{if(e.target===modal)hideModal();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)hideModal();});
+  signInTab.addEventListener('click',()=>setMode('signin'));
+  signUpTab.addEventListener('click',()=>setMode('signup'));
+
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();
+    message.classList.remove('error');
+    if(!client){message.textContent='Account access is not configured yet. Please try again later.';message.classList.add('error');return;}
+    const email=document.getElementById('account-email').value.trim();
+    const password=document.getElementById('account-password').value;
+    if(password.length<6){message.textContent='Use a password with at least 6 characters.';message.classList.add('error');return;}
+    submit.disabled=true;submit.textContent=mode==='signin'?'Signing in…':'Creating account…';
+    try{
+      const result=mode==='signin'
+        ? await client.auth.signInWithPassword({email,password})
+        : await client.auth.signUp({email,password,options:{emailRedirectTo:window.location.origin+'/index.html'}});
+      if(result.error) throw result.error;
+      if(mode==='signup'&&!result.data.session){
+        message.textContent='Account created. Check your email for the confirmation link, then sign in here.';
+      }else{
+        message.textContent=mode==='signup'?'Your account is ready.':'You are signed in.';
+        openBtn.textContent='My account';
+        window.setTimeout(hideModal,850);
+      }
+    }catch(error){
+      message.textContent=error.message||'Something went wrong. Please try again.';
+      message.classList.add('error');
+    }finally{
+      submit.disabled=false;submit.textContent=mode==='signin'?'Sign in':'Create free account';
+    }
+  });
+
+  if(client){
+    client.auth.getSession().then(({data:{session}})=>{
+      if(session)openBtn.textContent='My account';
+    });
+    client.auth.onAuthStateChange((_event,session)=>{
+      openBtn.textContent=session?'My account':'Sign in';
+    });
+  }
+  const requested=new URLSearchParams(window.location.search).get('auth');
+  if(requested==='signin'||requested==='signup')showModal(requested);
+})();
+</script>
+
+  <script src="assets/motion.js" defer></script>
+<script src="assets/library.js" defer></script>
+</body>
+</html>

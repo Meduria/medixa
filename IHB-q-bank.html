@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IHB Q-Bank | Medixa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --burgundy: #6b1f2e;
+  --burgundy-dark: #4a1520;
+  --burgundy-tint: #f6e9ea;
+  --gold: #c19a3d;
+  --gold-dark: #9c7c2e;
+  --cream: #faf5ec;
+  --cream-deep: #f2ead9;
+  --ink: #2c2320;
+  --ink-soft: #5c4f48;
+  --line: rgba(107,31,46,0.16);
+  --good: #2f6b3f;
+  --bad: #a3313f;
+  --shadow: 0 10px 30px rgba(74,21,32,0.10);
+}
+
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--cream);
+  color:var(--ink);
+  font-family:'IBM Plex Sans', sans-serif;
+  line-height:1.55;
+}
+h1,h2,h3{
+  font-family:'Source Serif 4', serif;
+  color:var(--burgundy-dark);
+  margin:0;
+}
+a{color:var(--burgundy); text-decoration:none;}
+a:hover{text-decoration:underline;}
+
+/* ---------- header ---------- */
+.site-header{
+  background:var(--cream);
+  border-bottom:1px solid var(--line);
+  position:sticky; top:0; z-index:20;
+}
+.header-inner{
+  max-width:1080px; margin:0 auto;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0.9rem 1.5rem;
+}
+.brand{display:flex; align-items:center; gap:0.55rem; text-decoration:none;}
+.brand:hover{text-decoration:none;}
+.brand-word{
+  font-family:'Source Serif 4', serif; font-weight:600; font-size:1.25rem;
+  color:var(--burgundy-dark);
+}
+.header-nav{display:flex; gap:1.5rem;}
+.header-nav a{
+  font-size:0.92rem; color:var(--ink-soft); font-weight:500;
+}
+.header-nav a:hover{color:var(--burgundy);}
+
+/* ---------- hero ---------- */
+.hero{
+  background: linear-gradient(180deg, var(--burgundy-tint) 0%, var(--cream) 100%);
+  border-bottom:1px solid var(--line);
+}
+.hero-inner{
+  max-width:760px; margin:0 auto; padding:3.6rem 1.5rem 3rem;
+  text-align:center;
+}
+.eyebrow-line{
+  font-family:'Newsreader', serif; font-style:italic;
+  color:var(--gold-dark); font-size:1.02rem; margin:0 0 0.7rem;
+}
+.hero h1{font-size:2.6rem; line-height:1.15;}
+.hero-sub{
+  color:var(--ink-soft); font-size:1.05rem; max-width:600px;
+  margin:1rem auto 0;
+}
+.stat-row{
+  display:flex; justify-content:center; gap:2.4rem;
+  margin-top:2.2rem;
+}
+.stat{display:flex; flex-direction:column; align-items:center;}
+.stat-num{
+  font-family:'Source Serif 4', serif; font-size:1.9rem; font-weight:600;
+  color:var(--burgundy);
+}
+.stat-label{
+  font-size:0.8rem; color:var(--ink-soft); margin-top:0.15rem;
+}
+
+/* ---------- panels shared ---------- */
+.panel-inner{
+  max-width:700px; margin:0 auto; padding:3rem 1.5rem;
+}
+.setup-panel, .results-panel{ }
+.results-panel .panel-inner{text-align:center;}
+
+.field-group{margin-bottom:1.8rem;}
+.field-label{
+  display:block; font-weight:600; margin-bottom:0.7rem;
+  color:var(--burgundy-dark); font-size:0.95rem;
+}
+.panel-note{color:var(--ink-soft); margin-top:0.6rem;}
+
+.chip-row{display:flex; flex-wrap:wrap; gap:0.6rem;}
+.chip{
+  border:1px solid var(--line);
+  background:#fff;
+  color:var(--ink-soft);
+  padding:0.5rem 1rem;
+  border-radius:999px;
+  font-size:0.88rem;
+  font-family:'IBM Plex Sans', sans-serif;
+  cursor:pointer;
+  transition:all .15s ease;
+}
+.chip:hover{border-color:var(--burgundy);}
+.chip.is-active{
+  background:var(--burgundy); border-color:var(--burgundy); color:#fff;
+}
+
+.btn-primary{
+  background:var(--burgundy);
+  color:#fff;
+  border:none;
+  padding:0.85rem 1.8rem;
+  border-radius:8px;
+  font-size:1rem;
+  font-family:'IBM Plex Sans', sans-serif;
+  font-weight:600;
+  cursor:pointer;
+  transition:background .15s ease, transform .1s ease;
+}
+.btn-primary:hover:not(:disabled){background:var(--burgundy-dark);}
+.btn-primary:disabled{opacity:0.45; cursor:not-allowed;}
+
+.btn-ghost{
+  background:transparent;
+  color:var(--ink-soft);
+  border:1px solid var(--line);
+  padding:0.85rem 1.6rem;
+  border-radius:8px;
+  font-size:0.95rem;
+  font-family:'IBM Plex Sans', sans-serif;
+  cursor:pointer;
+}
+.btn-ghost:hover{border-color:var(--burgundy); color:var(--burgundy);}
+
+/* ---------- quiz ---------- */
+.quiz-panel{max-width:700px; margin:0 auto; padding:2.6rem 1.5rem 4rem;}
+.quiz-top{margin-bottom:1.6rem;}
+.progress-track{
+  height:6px; background:var(--cream-deep); border-radius:99px; overflow:hidden;
+}
+.progress-fill{
+  height:100%; background:var(--gold); width:4%;
+  transition:width .25s ease;
+}
+.quiz-meta{
+  display:flex; justify-content:space-between;
+  margin-top:0.6rem; font-size:0.85rem; color:var(--ink-soft);
+}
+
+.question-card{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:2rem;
+  box-shadow:var(--shadow);
+}
+.q-category{
+  text-transform:none;
+  color:var(--gold-dark);
+  font-family:'Newsreader', serif; font-style:italic;
+  font-size:0.95rem; margin:0 0 0.5rem;
+}
+.q-text{
+  font-size:1.3rem; line-height:1.4; margin-bottom:1.6rem;
+}
+
+.options{display:flex; flex-direction:column; gap:0.7rem;}
+.option{
+  text-align:left;
+  border:1px solid var(--line);
+  background:var(--cream);
+  padding:0.85rem 1.1rem;
+  border-radius:10px;
+  font-family:'IBM Plex Sans', sans-serif;
+  font-size:0.98rem;
+  color:var(--ink);
+  cursor:pointer;
+  transition:border-color .12s ease, background .12s ease;
+}
+.option:hover:not(.locked){border-color:var(--burgundy);}
+.option.selected{border-color:var(--burgundy); background:var(--burgundy-tint);}
+.option.correct{
+  border-color:var(--good); background:#eaf3ec; color:var(--good); font-weight:600;
+}
+.option.incorrect{
+  border-color:var(--bad); background:#f7e9ea; color:var(--bad); font-weight:600;
+}
+.option.locked{cursor:default;}
+
+.explanation{
+  margin-top:1.4rem;
+  padding:1rem 1.15rem;
+  background:var(--cream-deep);
+  border-left:3px solid var(--gold);
+  border-radius:8px;
+  font-size:0.92rem;
+  color:var(--ink-soft);
+}
+
+.quiz-actions{
+  display:flex; justify-content:space-between; align-items:center;
+  margin-top:1.8rem;
+}
+
+/* ---------- results ---------- */
+.results-sub{color:var(--ink-soft); margin-top:0.6rem;}
+.missed-wrap{margin-top:2.4rem; text-align:left;}
+.missed-item{
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:1.1rem 1.3rem;
+  margin-bottom:0.9rem;
+  background:#fff;
+}
+.missed-item .m-q{font-weight:600; margin-bottom:0.4rem;}
+.missed-item .m-correct{color:var(--good); font-size:0.92rem;}
+.missed-item .m-given{color:var(--bad); font-size:0.92rem;}
+.missed-item .m-exp{color:var(--ink-soft); font-size:0.88rem; margin-top:0.4rem;}
+.missed-none{color:var(--ink-soft); font-style:italic;}
+
+/* ---------- footer ---------- */
+.site-footer{
+  border-top:1px solid var(--line);
+  text-align:center;
+  padding:2.4rem 1.5rem 3rem;
+  color:var(--ink-soft);
+  font-size:0.85rem;
+}
+.site-footer p{margin:0.25rem 0;}
+
+/* ---------- sources ---------- */
+.sources-panel{
+  border-top:1px solid var(--line);
+  background:var(--cream-deep);
+}
+.sources-inner{
+  max-width:700px; margin:0 auto; padding:2.6rem 1.5rem;
+}
+.sources-inner h3{
+  font-size:1.15rem; margin-bottom:0.9rem;
+}
+.sources-inner ul{
+  margin:0; padding-left:1.2rem; color:var(--ink-soft); font-size:0.92rem;
+}
+.sources-inner li{margin-bottom:0.5rem;}
+.sources-note{
+  margin-top:1rem; font-size:0.85rem; color:var(--ink-soft); font-style:italic;
+}
+
+@media (max-width:600px){
+  .hero h1{font-size:2rem;}
+  .stat-row{gap:1.4rem;}
+  .question-card{padding:1.4rem;}
+}
+
+</style>
+  <link rel="stylesheet" href="assets/motion.css">
+<link rel="stylesheet" href="assets/library.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="../index.html" class="brand">
+      <span class="brand-word">Medixa</span>
+    </a>
+    <nav class="header-nav">
+      <a href="../index.html">Go back to catalog &rarr;</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow-line">Introduction to Human Body</p>
+      <h1>IHB Question Bank</h1>
+      <p class="hero-sub">Five hundred multiple-choice questions built around the first module &mdash; anatomical terminology, body organization, organ systems, cavities, tissues, and homeostasis.</p>
+      <div class="stat-row">
+        <div class="stat"><span class="stat-num">500</span><span class="stat-label">Questions</span></div>
+        <div class="stat"><span class="stat-num">12</span><span class="stat-label">Topics</span></div>
+        <div class="stat"><span class="stat-num">&infin;</span><span class="stat-label">Attempts</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="setup-panel" id="account-panel">
+    <div class="panel-inner">
+      <h2>Your Medixa access</h2>
+      <p class="panel-note" id="account-status">Try the free five-question preview. Sign in from the Medixa home page to access your account and purchases.</p>
+      <div style="display:flex;gap:.6rem;flex-wrap:wrap;align-items:center">
+        <a class="btn-ghost" id="home-account-link" href="index.html?auth=signin">Sign in / Create account</a>
+        <button class="btn-primary" id="purchase-btn" type="button" disabled>Unlock all 500 questions · EGP 99</button>
+      </div>
+      <p class="panel-note" id="auth-message" role="status"></p>
+    </div>
+  </section>
+
+  <section class="setup-panel" id="setup-panel">
+    <div class="panel-inner">
+      <h2>Build your set</h2>
+      <p class="panel-note">Pick a topic and a length, then start. Your score and any missed questions are tracked as you go.</p>
+
+      <div class="field-group">
+        <label class="field-label">Topic</label>
+        <div class="chip-row" id="topic-chips">
+          <button class="chip is-active" data-topic="All">All Topics</button>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Session length</label>
+        <div class="chip-row" id="length-chips">
+          <button class="chip" data-len="10">10</button>
+          <button class="chip is-active" data-len="25">25</button>
+          <button class="chip" data-len="50">50</button>
+          <button class="chip" data-len="100">100</button>
+          <button class="chip" data-len="all">All available</button>
+        </div>
+      </div>
+
+      <button class="btn-primary" id="start-btn">Start quiz</button>
+    </div>
+  </section>
+
+  <section class="quiz-panel" id="quiz-panel" hidden>
+    <div class="quiz-top">
+      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+      <div class="quiz-meta">
+        <span id="q-position">Question 1 of 25</span>
+        <span id="q-score">Score: 0</span>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <p class="q-category" id="q-category">Organ Systems</p>
+      <h2 class="q-text" id="q-text">Question text goes here</h2>
+      <div class="options" id="options-wrap"></div>
+      <div class="explanation" id="explanation" hidden></div>
+      <div class="quiz-actions">
+        <button class="btn-ghost" id="quit-btn">End session</button>
+        <button class="btn-primary" id="next-btn" disabled>Next question</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="results-panel" id="results-panel" hidden>
+    <div class="panel-inner">
+      <p class="eyebrow-line">Session complete</p>
+      <h2 id="results-heading">You scored 20 / 25</h2>
+      <p class="results-sub" id="results-sub">Nice work. Review any missed questions below, or start a new set.</p>
+
+      <div class="missed-wrap" id="missed-wrap"></div>
+
+      <div class="quiz-actions" style="justify-content:center; margin-top: 2rem;">
+        <button class="btn-ghost" id="restart-btn">Back to setup</button>
+        <button class="btn-primary" id="retry-btn">Start another set</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<section class="sources-panel">
+  <div class="sources-inner">
+    <h3>Sources</h3>
+    <ul>
+      <li>OpenStax, <em>Anatomy and Physiology</em> &mdash; Chapter 1, "An Introduction to the Human Body" (openstax.org)</li>
+      <li>Marieb &amp; Hoehn, <em>Human Anatomy &amp; Physiology</em> &mdash; Unit 1, body organization, terminology, and homeostasis</li>
+      <li>Tortora &amp; Derrickson, <em>Principles of Anatomy and Physiology</em> &mdash; Chapter 1, organization of the human body</li>
+    </ul>
+    <p class="sources-note">Questions cover standard, widely-taught introductory anatomy concepts (terminology, body cavities, organ systems, tissue types, homeostasis) common to these references, rather than being drawn verbatim from any single text.</p>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <p>Medixa &middot; study content for pre-med students, sourced and curated for educational use.</p>
+  <p>Built by <a href="https://omar-momen.vercel.app" target="_blank" rel="noopener">Omar</a></p>
+</footer>
+
+<script src="supabase-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0"></script>
+<script>
+// Set these public project values after creating your Supabase project. Never use the service-role key here.
+const SUPABASE_URL = window.MEDIXA_SUPABASE_URL || "";
+const SUPABASE_ANON_KEY = window.MEDIXA_SUPABASE_ANON_KEY || "";
+const supabaseClient = (SUPABASE_URL && SUPABASE_ANON_KEY && window.supabase)
+  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+const QUESTIONS = [];
+
+
+async function refreshAccount(){
+  const status=document.getElementById('account-status');
+  const link=document.getElementById('home-account-link');
+  const purchase=document.getElementById('purchase-btn');
+  if(!supabaseClient){
+    status.textContent='Account access is being configured. You can still try the free preview when the question service is available.';
+    link.hidden=false;
+    return;
+  }
+  const {data:{session}}=await supabaseClient.auth.getSession();
+  status.textContent=session
+    ? 'Signed in as '+session.user.email+'. Your access is checked securely.'
+    : 'Try the free five-question preview. Sign in from the Medixa home page to access your account and purchases.';
+  link.hidden=!!session;
+  if(purchase) purchase.disabled=!session;
+}
+refreshAccount();
+
+async function startIhbCheckout(){
+  const msg=document.getElementById('auth-message');
+  if(!supabaseClient){msg.textContent='Sign-in is not configured yet.';return;}
+  const {data:{session}}=await supabaseClient.auth.getSession();
+  if(!session){window.location.assign('index.html?auth=signin');return;}
+  const button=document.getElementById('purchase-btn');
+  button.disabled=true;button.textContent='Creating secure checkout…';
+  try{
+    const response=await fetch('/api/create-kashier-session',{
+      method:'POST',
+      headers:{'Content-Type':'application/json',Authorization:'Bearer '+session.access_token},
+      body:JSON.stringify({product:'ihb-q-bank'})
+    });
+    const result=await response.json();
+    if(!response.ok) throw new Error(result.error||'Checkout is unavailable.');
+    window.location.assign(result.checkoutUrl);
+  }catch(error){
+    msg.textContent=error.message;
+    button.disabled=false;button.textContent='Unlock all 500 questions · EGP 99';
+  }
+}
+document.getElementById('purchase-btn').addEventListener('click',startIhbCheckout);
+
+loadQuestions();
+
+const CATEGORIES = [...new Set(QUESTIONS.map(q => q.category))].sort();
+const topicChipsWrap = document.getElementById('topic-chips');
+CATEGORIES.forEach(cat => {
+  const b = document.createElement('button');
+  b.className = 'chip';
+  b.dataset.topic = cat;
+  b.textContent = cat;
+  topicChipsWrap.appendChild(b);
+});
+
+let state = {
+  topic: 'All',
+  length: 25,
+  pool: [],
+  index: 0,
+  score: 0,
+  missed: [],
+  locked: false
+};
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+
+document.getElementById('topic-chips').addEventListener('click', e => {
+  if(!e.target.classList.contains('chip')) return;
+  [...topicChipsWrap.children].forEach(c => c.classList.remove('is-active'));
+  e.target.classList.add('is-active');
+  state.topic = e.target.dataset.topic;
+});
+
+document.getElementById('length-chips').addEventListener('click', e => {
+  if(!e.target.classList.contains('chip')) return;
+  const wrap = document.getElementById('length-chips');
+  [...wrap.children].forEach(c => c.classList.remove('is-active'));
+  e.target.classList.add('is-active');
+  state.length = e.target.dataset.len;
+});
+
+document.getElementById('start-btn').addEventListener('click', startQuiz);
+document.getElementById('quit-btn').addEventListener('click', () => finishQuiz(true));
+document.getElementById('restart-btn').addEventListener('click', backToSetup);
+document.getElementById('retry-btn').addEventListener('click', () => {
+  document.getElementById('results-panel').hidden = true;
+  document.getElementById('setup-panel').hidden = false;
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+
+async function loadQuestions(){
+  const startBtn=document.getElementById('start-btn');
+  startBtn.disabled=true;
+  startBtn.textContent='Loading preview…';
+  try{
+    const {data:{session}}=supabaseClient ? await supabaseClient.auth.getSession() : {data:{session:null}};
+    const headers={};
+    if(session?.access_token) headers.Authorization='Bearer '+session.access_token;
+    const response=await fetch('/api/ihb-questions',{headers,cache:'no-store'});
+    const payload=await response.json();
+    if(!response.ok) throw new Error(payload.error||'Unable to load questions.');
+    QUESTIONS.splice(0,QUESTIONS.length,...payload.questions);
+    const selectedTopic=state.topic;
+    topicChipsWrap.innerHTML='<button class="chip '+(selectedTopic==='All'?'is-active':'')+'" data-topic="All">All Topics</button>';
+    [...new Set(QUESTIONS.map(q=>q.category))].sort().forEach(cat=>{
+      const btn=document.createElement('button');
+      btn.className='chip'+(selectedTopic===cat?' is-active':'');
+      btn.dataset.topic=cat;btn.textContent=cat;topicChipsWrap.appendChild(btn);
+    });
+    if(selectedTopic!=='All'&&!QUESTIONS.some(q=>q.category===selectedTopic)) state.topic='All';
+    const purchaseButton=document.getElementById('purchase-btn');
+    if(purchaseButton) purchaseButton.hidden=payload.premium;
+    const accessNote=document.getElementById('account-status');
+    accessNote.textContent=payload.premium
+      ? 'Premium access · all '+payload.total+' IHB questions available.'
+      : 'Free preview · '+payload.questions.length+' of '+payload.total+' questions. Premium unlocks the complete bank.';
+    startBtn.disabled=false;startBtn.textContent='Start quiz';
+    return true;
+  }catch(error){
+    document.getElementById('auth-message').textContent=error.message;
+    startBtn.disabled=false;startBtn.textContent='Try loading questions again';
+    return false;
+  }
+}
+
+async function startQuiz(){
+  if(QUESTIONS.length===0){
+    const loaded=await loadQuestions();
+    if(!loaded) return;
+  }
+  let filtered = state.topic === 'All'
+    ? QUESTIONS
+    : QUESTIONS.filter(q => q.category === state.topic);
+
+  filtered = shuffle(filtered);
+
+  if(state.length !== 'all'){
+    const n = parseInt(state.length, 10);
+    filtered = filtered.slice(0, Math.min(n, filtered.length));
+  }
+
+  state.pool = filtered;
+  state.index = 0;
+  state.score = 0;
+  state.missed = [];
+  state.locked = false;
+
+  document.getElementById('setup-panel').hidden = true;
+  document.getElementById('results-panel').hidden = true;
+  document.getElementById('quiz-panel').hidden = false;
+
+  renderQuestion();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function renderQuestion(){
+  const total = state.pool.length;
+  const q = state.pool[state.index];
+  document.getElementById('q-position').textContent = `Question ${state.index+1} of ${total}`;
+  document.getElementById('q-score').textContent = `Score: ${state.score}`;
+  document.getElementById('progress-fill').style.width = `${((state.index)/total)*100}%`;
+
+  document.getElementById('q-category').textContent = q.category;
+  document.getElementById('q-text').textContent = q.q;
+
+  const wrap = document.getElementById('options-wrap');
+  wrap.innerHTML = '';
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option';
+    btn.textContent = opt;
+    btn.addEventListener('click', () => selectOption(i));
+    wrap.appendChild(btn);
+  });
+
+  document.getElementById('explanation').hidden = true;
+  document.getElementById('explanation').textContent = '';
+  document.getElementById('next-btn').disabled = true;
+  state.locked = false;
+}
+
+function selectOption(i){
+  if(state.locked) return;
+  state.locked = true;
+  const q = state.pool[state.index];
+  const opts = [...document.getElementById('options-wrap').children];
+  opts.forEach(o => o.classList.add('locked'));
+
+  if(i === q.answer){
+    opts[i].classList.add('correct');
+    state.score++;
+  } else {
+    opts[i].classList.add('incorrect');
+    opts[q.answer].classList.add('correct');
+    state.missed.push({q: q.q, correct: q.options[q.answer], given: q.options[i], exp: q.exp});
+  }
+
+  const exp = document.getElementById('explanation');
+  exp.hidden = false;
+  exp.textContent = q.exp;
+
+  document.getElementById('q-score').textContent = `Score: ${state.score}`;
+  document.getElementById('next-btn').disabled = false;
+}
+
+document.getElementById('next-btn').addEventListener('click', () => {
+  if(state.index < state.pool.length - 1){
+    state.index++;
+    renderQuestion();
+  } else {
+    finishQuiz(false);
+  }
+});
+
+function finishQuiz(early){
+  document.getElementById('quiz-panel').hidden = true;
+  document.getElementById('results-panel').hidden = false;
+
+  const attempted = early ? state.index + (state.locked ? 1 : 0) : state.pool.length;
+  const denom = early ? Math.max(attempted, 1) : state.pool.length;
+
+  document.getElementById('results-heading').textContent =
+    `You scored ${state.score} / ${denom}`;
+
+  const pct = Math.round((state.score/denom)*100);
+  let msg = 'Solid effort — keep drilling the topics you missed.';
+  if(pct >= 90) msg = 'Excellent work — that is a very strong grasp of this module.';
+  else if(pct >= 75) msg = 'Nice work — you are close to mastering this module.';
+  else if(pct >= 50) msg = 'Good start — review the explanations below and try again.';
+  document.getElementById('results-sub').textContent = msg;
+
+  const missedWrap = document.getElementById('missed-wrap');
+  missedWrap.innerHTML = '';
+  if(state.missed.length === 0){
+    const p = document.createElement('p');
+    p.className = 'missed-none';
+    p.textContent = 'No missed questions in this session — great job.';
+    missedWrap.appendChild(p);
+  } else {
+    state.missed.forEach(m => {
+      const div = document.createElement('div');
+      div.className = 'missed-item';
+      const question = document.createElement('div');
+      question.className = 'm-q';
+      question.textContent = m.q;
+      const given = document.createElement('div');
+      given.className = 'm-given';
+      given.textContent = 'Your answer: ' + m.given;
+      const correct = document.createElement('div');
+      correct.className = 'm-correct';
+      correct.textContent = 'Correct answer: ' + m.correct;
+      const explanation = document.createElement('div');
+      explanation.className = 'm-exp';
+      explanation.textContent = m.exp;
+      div.append(question, given, correct, explanation);
+      missedWrap.appendChild(div);
+    });
+  }
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function backToSetup(){
+  document.getElementById('quiz-panel').hidden = true;
+  document.getElementById('setup-panel').hidden = false;
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+</script>
+
+  <script src="assets/motion.js" defer></script>
+<script src="assets/library.js" defer></script>
+</body>
+</html>

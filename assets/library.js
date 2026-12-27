@@ -1,0 +1,41 @@
+/* Shared Medixa navigation and local learning progress. */
+(() => {
+ const path=location.pathname.split('/').pop()||'index.html';
+ // Other pages already own their navigation. Only the progress dashboard needs this compact shared header.
+ if(path==='progress.html'&&!document.querySelector('header, .topbar, .site-header, .top')){
+  const nav=document.createElement('div');
+  nav.dataset.medixaGlobalNav='true';
+  nav.innerHTML='<a class="mx-brand" href="index.html" aria-label="Medixa home"><img class="mx-mark" src="assets/medixa-mark.svg" alt="" width="36" height="36"><span>medixa</span></a><nav class="mx-links" aria-label="Main navigation"><a href="index.html">Library</a><a href="progress.html">Progress</a><a href="anatomy.html">Explore</a><a href="premium.html">Premium</a><button type="button" class="mx-account" id="mx-account-trigger">Sign in</button></nav>';
+  document.body.prepend(nav);
+  nav.querySelector('#mx-account-trigger').addEventListener('click',()=>{location.href='index.html?auth=signin'});
+  nav.querySelectorAll('.mx-links a').forEach(a=>{if(a.getAttribute('href')===path)a.setAttribute('aria-current','page')});
+ }
+})();
+
+/* Lightweight, privacy-friendly progress tracking. Stored on this device only. */
+(() => {
+ const path=location.pathname.split('/').pop()||'index.html';
+ if(['index.html','progress.html','premium.html','payment-return.html'].includes(path))return;
+ const key='medixa_learning_progress_v1';
+ const empty=()=>({courses:{},quizzes:{},sessions:[],tasks:[]});
+ const read=()=>{try{return JSON.parse(localStorage.getItem(key))||empty()}catch(e){return empty()}};
+ const save=d=>{try{localStorage.setItem(key,JSON.stringify(d))}catch(e){}};
+ const title=(document.querySelector('h1')?.textContent||document.title||path).trim();
+ const data=read();data.courses=data.courses||{};
+ const course=data.courses[path]||{title,href:path,progress:0,visits:0,completed:false};
+ course.title=title;course.href=path;course.visits=(course.visits||0)+1;course.lastSeen=new Date().toISOString();data.courses[path]=course;save(data);
+ let lastProgress=-1,scrollFrame=false;
+ function updateProgress(){
+  scrollFrame=false;
+  const max=document.documentElement.scrollHeight-innerHeight;
+  const pct=max>0?Math.min(100,Math.round(scrollY/max*100)):100;
+  if(pct>lastProgress){lastProgress=pct;const d=read(),c=d.courses[path];if(!c)return;c.progress=Math.max(c.progress||0,pct);if(c.progress>=95)c.completed=true;save(d)}
+ }
+ addEventListener('scroll',()=>{if(!scrollFrame){scrollFrame=true;requestAnimationFrame(updateProgress)}},{passive:true});
+ addEventListener('load',updateProgress,{once:true});updateProgress();
+ const quizSelector='.option,.opt,.qz-o,.chip.is-active';
+ document.addEventListener('click',event=>{
+  const choice=event.target.closest(quizSelector);if(!choice)return;
+  setTimeout(()=>{const d=read();d.quizzes=d.quizzes||{};const q=d.quizzes[path]||{title,answered:0,correct:0};q.answered=(q.answered||0)+1;if(choice.classList.contains('correct')||choice.classList.contains('ok'))q.correct=(q.correct||0)+1;d.quizzes[path]=q;save(d)},80);
+ });
+})();

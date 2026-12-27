@@ -1,0 +1,85 @@
+/* Medixa shared design system — blue, accessible, and deliberately non-invasive.
+   Page-specific layouts and learning interactions remain owned by each page. */
+:root{
+  color-scheme:light;
+  --mx-navy:#173B63;--mx-blue:#2563EB;--mx-sky:#60A5FA;
+  --mx-wash:#EAF2FF;--mx-bg:#F5F7FA;--mx-white:#FFFFFF;
+  --mx-ink:#172334;--mx-muted:#64748B;--mx-line:#DCE4EE;
+  --mx-radius:18px;--mx-shadow:0 8px 24px rgba(23,59,99,.07);
+  /* Legacy page tokens mapped to the current identity. */
+  --p:var(--mx-navy);--p2:var(--mx-blue);--g:var(--mx-sky);
+  --wine:var(--mx-navy);--wine2:var(--mx-blue);--wine-wash:var(--mx-wash);
+  --burgundy:var(--mx-navy);--burgundy-dark:#102C4A;--burgundy-tint:var(--mx-wash);
+  --cherry:var(--mx-blue);--cherry-bright:#1D4ED8;--cherry-wash:var(--mx-wash);
+  --gold:var(--mx-sky);--gold-dark:var(--mx-navy);--gold-wash:var(--mx-wash);
+  --cream:var(--mx-bg);--cream-deep:#EAF2FF;--paper:var(--mx-bg);--bg:var(--mx-bg);
+  --paper-2:var(--mx-wash);--card:var(--mx-white);--teal:var(--mx-blue);--teal-deep:var(--mx-navy);--brick:#1D4ED8;--line:var(--mx-line);
+  --ink:var(--mx-ink);--ink-soft:#334155;--muted:var(--mx-muted);
+  --stone:var(--mx-muted);--l:var(--mx-line);--t:var(--mx-ink);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--mx-bg);scroll-padding-top:5rem}
+body{color:var(--mx-ink);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img,video,svg,canvas{max-width:100%}
+img,video{height:auto}
+table{max-width:100%}
+a,button,input,select,textarea,summary{-webkit-tap-highlight-color:transparent}
+a{transition:color .18s ease,border-color .18s ease}
+button,.btn,.btn-primary,.btn-ghost,.auth-submit,.account-trigger,.mx-account,
+input[type=button],input[type=submit]{font:inherit;cursor:pointer;transition:background-color .18s ease,color .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease}
+button:disabled,input:disabled{cursor:not-allowed}
+:where(input,select,textarea){max-width:100%;min-width:0}
+:where(button,a,input,select,textarea,summary,[tabindex]):focus-visible{outline:3px solid var(--mx-sky);outline-offset:3px}
+:where(.card,.panel,.plan,.setup-panel,.question-card,.quiz-card,.course-card,.article-card,.resource-card,.feature-card,.content-card,.lesson-card,.topic-card,.module-card,.stat-card,.summary-card){
+  border-radius:var(--mx-radius)
+}
+:where(.card,.panel,.plan,.setup-panel,.question-card,.quiz-card,.course-card,.article-card,.resource-card,.feature-card,.content-card,.lesson-card,.topic-card,.module-card,.stat-card,.summary-card){
+  box-shadow:var(--mx-shadow)
+}
+:where(.card,.course-card,.article-card,.resource-card,.lesson-card,.topic-card,.module-card){transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+@media(hover:hover){
+  :where(.card,.course-card,.article-card,.resource-card,.lesson-card,.topic-card,.module-card):hover{transform:translateY(-2px)}
+}
+:where(.badge,.chip,.pill,.tag){border-radius:999px}
+:where(.progress,.progress-bar,.progress-track){border-radius:999px;overflow:hidden}
+/* Shared Medixa navigation is only injected on the progress dashboard. */
+[data-medixa-global-nav]{
+  position:sticky;top:0;z-index:900;display:flex;align-items:center;justify-content:space-between;
+  gap:18px;padding:10px clamp(16px,4vw,48px);background:var(--mx-navy);color:#fff;
+  border-bottom:2px solid var(--mx-sky);box-shadow:0 4px 16px rgba(23,59,99,.12);
+  font:600 13px/1.4 Inter,system-ui,sans-serif
+}
+[data-medixa-global-nav] .mx-brand{display:flex;align-items:center;gap:9px;color:#fff;text-decoration:none;font-size:19px;letter-spacing:-.04em}
+[data-medixa-global-nav] .mx-mark{display:block;width:36px;height:36px;flex:0 0 36px}
+[data-medixa-global-nav] .mx-links{display:flex;align-items:center;gap:5px;min-width:0}
+[data-medixa-global-nav] .mx-links a{padding:9px 12px;border-radius:999px;color:#fff;text-decoration:none;white-space:nowrap}
+[data-medixa-global-nav] .mx-links a:hover,[data-medixa-global-nav] .mx-links a[aria-current=page]{background:rgba(255,255,255,.16)}
+[data-medixa-global-nav] .mx-account{border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:9px 15px;background:var(--mx-sky);color:var(--mx-navy);font-weight:700}
+[data-medixa-global-nav] .mx-account:hover{background:#fff}
+footer{color:var(--mx-muted)}
+@media(max-width:760px){
+  .topbar{align-items:flex-start;gap:12px;flex-wrap:wrap}
+  .topbar nav{display:flex!important;max-width:100%;overflow-x:auto;gap:10px;white-space:nowrap;padding-bottom:6px}
+  .topbar nav a{white-space:nowrap}
+  .header-nav{max-width:100%;overflow-x:auto}
+  .grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .stat{grid-column:span 3}.wide,.side{grid-column:span 6}
+  [data-medixa-global-nav]{align-items:flex-start;flex-direction:column;gap:8px;padding:10px 16px}
+  [data-medixa-global-nav] .mx-links{width:100%;overflow-x:auto;overscroll-behavior-x:contain;padding:2px 0 5px}
+  [data-medixa-global-nav] .mx-links a{padding:9px 11px}
+  .header-inner{gap:12px;flex-wrap:wrap}
+  .header-nav{gap:12px;flex-wrap:wrap}
+}
+@media(max-width:520px){
+  :where(.layout,.plans,.card-grid){grid-template-columns:minmax(0,1fr)}
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .stat,.wide,.side,.full{grid-column:1/-1}
+  :where(.stat-row,.hero-actions,.timer-controls){flex-wrap:wrap}
+  :where(main,.wrap){padding-left:16px;padding-right:16px}
+  :where(section,.panel,.plan){padding:16px}
+  table{display:block;overflow-x:auto;white-space:normal}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
