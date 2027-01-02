@@ -413,3 +413,40 @@ body{padding-top:0!important}
  [data-medixa-global-nav] .mx-account{flex:0 0 auto}
 }
 @media(prefers-reduced-motion:reduce){.mx-liquid-indicator{transition:none!important}}
+
+
+/* Refined glass navigation: text-only wordmark and soft translucent surface. */
+[data-medixa-global-nav]{
+ background:rgba(17,29,46,.48)!important;
+ -webkit-backdrop-filter:blur(26px) saturate(165%)!important;
+ backdrop-filter:blur(26px) saturate(165%)!important;
+ border-bottom:1px solid rgba(255,255,255,.14)!important;
+ box-shadow:0 10px 36px rgba(7,16,29,.10),inset 0 1px 0 rgba(255,255,255,.07)!important;
+}
+[data-medixa-global-nav] .mx-brand{
+ font-size:25px!important;font-weight:760;letter-spacing:-.075em!important;
+ gap:0!important;
+}
+[data-medixa-global-nav] .mx-brand-dot{color:#9BCBFF!important}
+[data-medixa-global-nav] .mx-links a{
+ transition:background .45s cubic-bezier(.2,.8,.2,1),color .35s ease,transform .45s cubic-bezier(.2,.8,.2,1);
+}
+[data-medixa-global-nav] .mx-links a:hover{
+ background:rgba(255,255,255,.10)!important;
+}
+[data-medixa-global-nav] .mx-links a[aria-current="page"]{
+ background:rgba(255,255,255,.13)!important;
+ box-shadow:inset 0 0 0 1px rgba(255,255,255,.09);
+}
+[data-medixa-global-nav] .mx-account{
+ background:rgba(235,245,255,.88)!important;
+ border:1px solid rgba(255,255,255,.38)!important;
+ box-shadow:0 3px 12px rgba(0,0,0,.08);
+ transition:background .35s ease,transform .35s ease,box-shadow .35s ease;
+}
+[data-medixa-global-nav] .mx-account:hover{
+ background:#fff!important;transform:translateY(-1px);box-shadow:0 6px 18px rgba(0,0,0,.12);
+}
+@supports not ((backdrop-filter:blur(1px))){
+ [data-medixa-global-nav]{background:rgba(17,29,46,.94)!important}
+}
