@@ -97,3 +97,18 @@
   if(dest&&dest===path){a.setAttribute('aria-current','page');a.classList.add('mx-current')}
  });
 })();
+
+/* Site-wide membership gate. Public marketing/auth pages remain accessible. */
+(() => {
+ const page=location.pathname.split('/').pop()||'index.html';
+ if(['index.html','premium.html','payment-return.html'].includes(page))return;
+ const url=window.MEDIXA_SUPABASE_URL||'',key=window.MEDIXA_SUPABASE_ANON_KEY||'';
+ const block=message=>{document.documentElement.innerHTML='<head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Medixa Premium access</title></head><body style="font:15px Inter,Arial,sans-serif;background:#F5F7FA;color:#172334;display:grid;place-items:center;min-height:100vh;margin:0;padding:24px;text-align:center"><main style="max-width:440px;background:white;border:1px solid #DCE4EE;padding:32px"><h1 style="font:500 32px Georgia,serif">Medixa Premium</h1><p>'+message+'</p><a href="premium.html" style="display:inline-block;background:#2563eb;color:white;padding:13px 20px;text-decoration:none">View membership</a><p><a href="index.html?auth=signin">Sign in or create account</a></p></main></body>'};
+ if(!url||!key||!window.supabase){block('Membership access is not configured yet.');return}
+ const client=window.supabase.createClient(url,key);
+ client.auth.getSession().then(async({data:{session}})=>{
+  if(!session){block('Sign in to use Medixa. New accounts receive a three-day Premium trial.');return}
+  try{const r=await fetch('/api/access',{headers:{Authorization:'Bearer '+session.access_token},cache:'no-store'}),d=await r.json();if(!r.ok||!d.access){block('Your trial has ended or your subscription is not active. Medixa Premium is EGP 49 per month.');return}document.documentElement.dataset.medixaAccess=d.status}
+  catch(_){block('We could not verify your membership. Please try again.')}
+ });
+})();
