@@ -424,3 +424,23 @@ body{padding-top:0!important}
  border-bottom:1px solid transparent!important;
  box-shadow:none!important;
 }
+
+
+/* Navigation typography: fully opaque, crisp text on the transparent bar. */
+[data-medixa-global-nav] .mx-brand,
+[data-medixa-global-nav] .mx-links a{
+  opacity:1!important;
+  color:#fff!important;
+  -webkit-font-smoothing: subpixel-antialiased;
+  text-rendering: geometricPrecision;
+  text-shadow:none!important;
+  filter:none!important;
+}
+[data-medixa-global-nav] .mx-account{
+  opacity:1!important;
+  color:#173B63!important;
+  -webkit-font-smoothing: subpixel-antialiased;
+  text-rendering: geometricPrecision;
+  text-shadow:none!important;
+  filter:none!important;
+}
