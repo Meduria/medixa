@@ -93,8 +93,8 @@
  root.dataset.theme=theme;
  const page=location.pathname.split('/').pop()||'index.html';
  if(page==='index.html')document.body.dataset.medixaPage='home';
- const host=document.querySelector('.topbar nav')||
-  document.querySelector('[data-medixa-global-nav] .mx-links')||
+ const host=document.querySelector('[data-medixa-global-nav] .mx-links')||
+  document.querySelector('.topbar nav')||
   document.querySelector('header nav')||document.querySelector('header')||document.body;
  let button=document.getElementById('medixa-theme-toggle');
  if(!button){
