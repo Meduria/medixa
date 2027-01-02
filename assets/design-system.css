@@ -1,0 +1,34 @@
+/* Medixa shared visual system — single source of truth for typography and surfaces. */
+:root{
+  --mx-bg:#F5F7FA;--mx-white:#FFFFFF;--mx-ink:#172334;--mx-muted:#64748B;
+  --mx-line:#DCE4EE;--mx-blue:#2563EB;--mx-blue-hover:#1D4ED8;--mx-wash:#EAF2FF;
+  --mx-navy:#173B63;--mx-sky:#60A5FA;--mx-success:#16805D;--mx-success-wash:#E8F6EF;
+  --mx-danger:#B42336;--mx-danger-wash:#FCEBED;--mx-shadow:0 8px 28px rgba(23,59,99,.07);
+  --mx-shadow-hover:0 14px 34px rgba(23,59,99,.12);
+  --off-white:var(--mx-bg);--off-white-2:var(--mx-wash);--paper:var(--mx-white);--paper-2:var(--mx-wash);
+  --bg:var(--mx-bg);--card:var(--mx-white);--cream:var(--mx-bg);--cream-deep:var(--mx-wash);
+  --ink:var(--mx-ink);--ink-soft:#334155;--stone:var(--mx-muted);--muted:var(--mx-muted);--line:var(--mx-line);
+  --wine:var(--mx-navy);--wine2:var(--mx-blue);--wine-2:var(--mx-blue);--wine-deep:#102A4A;
+  --cherry:var(--mx-blue);--cherry-bright:var(--mx-blue-hover);--cherry-wash:var(--mx-wash);
+  --burgundy:var(--mx-navy);--burgundy-dark:#102A4A;--burgundy-tint:var(--mx-wash);
+  --teal:var(--mx-navy);--teal-deep:#102A4A;--brick:var(--mx-blue);--gold:var(--mx-sky);
+  --cream-2:var(--mx-wash);--white:var(--mx-white);
+}
+html[data-theme="dark"]{
+  color-scheme:dark;--mx-bg:#0B1220;--mx-white:#111C2E;--mx-ink:#E7EEF8;--mx-muted:#A5B4C8;
+  --mx-line:#293B54;--mx-blue:#75AEFF;--mx-blue-hover:#9BC5FF;--mx-wash:#172943;
+  --mx-navy:#C3DCFF;--mx-sky:#93C5FD;--mx-success:#86D6A8;--mx-success-wash:#143326;
+  --mx-danger:#FFAAA3;--mx-danger-wash:#3A1D22;--mx-shadow:0 8px 28px rgba(0,0,0,.2);
+  --mx-shadow-hover:0 14px 34px rgba(0,0,0,.3);--ink-soft:#C0CCDC;
+  --wine-deep:#C3DCFF;--burgundy-dark:#C3DCFF;--teal-deep:#C3DCFF;
+}
+html,body{background:var(--mx-bg);color:var(--mx-ink)}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,h5,h6,.serif,.brand,.wordmark,.title,.article-head h1{
+  font-family:Newsreader,Georgia,serif!important;
+}
+p,li,label,input,button,select,textarea,small,figcaption,td,th{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{accent-color:var(--mx-blue)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{
+  outline:2px solid var(--mx-blue)!important;outline-offset:3px
+}
