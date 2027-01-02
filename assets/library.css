@@ -515,3 +515,18 @@ html[data-theme="dark"] #medixa-theme-toggle svg{color:#C3DCFF}
   #medixa-theme-toggle{margin:2px 0 2px 4px!important}
   [data-medixa-global-nav] .mx-links{align-items:center}
 }
+
+
+/* Frosted-glass navigation surface, with theme-aware tint and legible controls. */
+[data-medixa-global-nav]{
+  background:rgba(255,255,255,.68)!important;
+  -webkit-backdrop-filter:blur(20px) saturate(165%)!important;
+  backdrop-filter:blur(20px) saturate(165%)!important;
+  border-bottom:1px solid rgba(148,163,184,.28)!important;
+  box-shadow:0 8px 28px rgba(15,35,65,.08)!important;
+}
+html[data-theme="dark"] [data-medixa-global-nav]{
+  background:rgba(11,18,32,.70)!important;
+  border-bottom-color:rgba(147,197,253,.16)!important;
+  box-shadow:0 8px 28px rgba(0,0,0,.20)!important;
+}
