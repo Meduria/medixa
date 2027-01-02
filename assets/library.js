@@ -93,8 +93,8 @@
  root.dataset.theme=theme;
  const page=location.pathname.split('/').pop()||'index.html';
  if(page==='index.html')document.body.dataset.medixaPage='home';
- const host=document.querySelector('.topbar nav')||
-  document.querySelector('[data-medixa-global-nav] .mx-links')||
+ const host=document.querySelector('[data-medixa-global-nav] .mx-links')||
+  document.querySelector('.topbar nav')||
   document.querySelector('header nav')||document.querySelector('header')||document.body;
  let button=document.getElementById('medixa-theme-toggle');
  if(!button){
@@ -102,7 +102,7 @@
   button.id='medixa-theme-toggle';button.type='button';
   button.setAttribute('role','switch');
   button.setAttribute('aria-label','Color mode');
-  button.innerHTML='<span class="mx-theme-label">Bright</span><span class="mx-theme-track" aria-hidden="true"><span class="mx-theme-knob"></span></span><span class="mx-theme-label">Dark</span>';
+  button.innerHTML='<svg class="mx-theme-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3.7"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><svg class="mx-theme-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.2 15.2A8.5 8.5 0 0 1 8.8 3.8 8.6 8.6 0 1 0 20.2 15.2Z"/></svg>';
   button.addEventListener('click',()=>{
    const next=root.dataset.theme==='dark'?'light':'dark';
    root.dataset.theme=next;
@@ -117,12 +117,8 @@
   button.setAttribute('aria-pressed',String(dark));
   button.title=dark?'Switch to bright mode':'Switch to dark mode';
   button.dataset.mode=dark?'dark':'bright';
-  const knob=button.querySelector('.mx-theme-knob');
-  if(knob)knob.style.transform=dark?'translateX(18px)':'translateX(0)';
-  const bright=button.querySelector('.mx-theme-label:first-child');
-  const darkLabel=button.querySelector('.mx-theme-label:last-child');
-  if(bright)bright.style.opacity=dark?'.55':'1';
-  if(darkLabel)darkLabel.style.opacity=dark?'1':'.55';
+  button.querySelector('.mx-theme-sun')?.classList.toggle('is-active',!dark);
+  button.querySelector('.mx-theme-moon')?.classList.toggle('is-active',dark);
  }
  paint();
 })();
