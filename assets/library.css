@@ -444,3 +444,74 @@ body{padding-top:0!important}
   text-shadow:none!important;
   filter:none!important;
 }
+
+
+/* Theme-aware transparent navigation and always-visible icon theme switch. */
+[data-medixa-global-nav] .mx-brand,
+[data-medixa-global-nav] .mx-links a{
+  color:#173B63!important;
+}
+[data-medixa-global-nav] .mx-links a:hover,
+[data-medixa-global-nav] .mx-links a[aria-current="page"]{
+  color:#102C4A!important;
+  background:rgba(37,99,235,.10)!important;
+}
+[data-medixa-global-nav] .mx-account{
+  background:#173B63!important;
+  border-color:#173B63!important;
+  color:#fff!important;
+}
+#medixa-theme-toggle{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:9px!important;
+  width:76px!important;
+  min-width:76px!important;
+  height:40px!important;
+  min-height:40px!important;
+  margin:0 0 0 8px!important;
+  padding:0 12px!important;
+  border:1px solid rgba(23,59,99,.24)!important;
+  border-radius:999px!important;
+  background:rgba(255,255,255,.92)!important;
+  color:#173B63!important;
+  box-shadow:0 2px 9px rgba(23,59,99,.12)!important;
+  opacity:1!important;
+  flex:0 0 auto!important;
+}
+#medixa-theme-toggle svg{
+  display:block!important;
+  width:17px!important;
+  height:17px!important;
+  flex:0 0 17px!important;
+  opacity:.48;
+  transition:opacity .2s ease,transform .2s ease;
+}
+#medixa-theme-toggle svg.is-active{opacity:1;transform:scale(1.12)}
+#medixa-theme-toggle:hover{transform:translateY(-1px);border-color:#2563EB!important}
+html[data-theme="dark"] [data-medixa-global-nav] .mx-brand,
+html[data-theme="dark"] [data-medixa-global-nav] .mx-links a{
+  color:#E7EEF8!important;
+}
+html[data-theme="dark"] [data-medixa-global-nav] .mx-links a:hover,
+html[data-theme="dark"] [data-medixa-global-nav] .mx-links a[aria-current="page"]{
+  color:#fff!important;
+  background:rgba(147,197,253,.16)!important;
+}
+html[data-theme="dark"] [data-medixa-global-nav] .mx-account{
+  background:#DCEBFF!important;
+  border-color:#BFD9FA!important;
+  color:#173B63!important;
+}
+html[data-theme="dark"] #medixa-theme-toggle{
+  background:#14243A!important;
+  border-color:#54769D!important;
+  color:#E7EEF8!important;
+  box-shadow:0 2px 10px rgba(0,0,0,.28)!important;
+}
+html[data-theme="dark"] #medixa-theme-toggle svg{color:#C3DCFF}
+@media(max-width:760px){
+  #medixa-theme-toggle{margin:2px 0 2px 4px!important}
+  [data-medixa-global-nav] .mx-links{align-items:center}
+}
