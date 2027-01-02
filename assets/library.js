@@ -1,3 +1,46 @@
+/* One shared navigation shell across every Medixa page. */
+(() => {
+ const path=location.pathname.split('/').pop()||'index.html';
+ const nav=document.createElement('header');
+ nav.dataset.medixaGlobalNav='true';
+ const links=[['index.html','Library'],['anatomy.html','Explore'],['IMD-q-bank.html','Question banks'],['progress.html','Progress'],['premium.html','Premium']];
+ nav.innerHTML='<a class="mx-brand" href="index.html" aria-label="Medixa home"><img class="mx-mark" src="assets/medixa-mark.svg" alt="" width="34" height="34"><span>medixa<span class="mx-brand-dot">.</span></span></a><nav class="mx-links" aria-label="Main navigation">'+links.map(([href,label])=>'<a href="'+href+'"'+(path===href?' aria-current="page"':'')+'>'+label+'</a>').join('')+'<button type="button" class="mx-account" id="mx-account-trigger">Account</button></nav>';
+ const old=document.querySelectorAll('header.topbar,header.top,header.site-header,.topbar,.site-header');
+ old.forEach(el=>{if(!el.closest('[data-medixa-global-nav]'))el.dataset.mxLegacyHeader='true'});
+ document.body.prepend(nav);
+ nav.querySelector('#mx-account-trigger').addEventListener('click',()=>{location.href='index.html?auth=signin'});
+ const account=nav.querySelector('#mx-account-trigger');
+ const supa=window.MEDIXA_SUPABASE_URL&&window.MEDIXA_SUPABASE_ANON_KEY&&window.supabase?window.supabase.createClient(window.MEDIXA_SUPABASE_URL,window.MEDIXA_SUPABASE_ANON_KEY):null;
+ if(supa)supa.auth.getSession().then(({data})=>{if(data.session)account.textContent='My account'});
+})();
+ 
+/* Shared liquid selection indicator for segmented choices and filter groups. */
+(() => {
+ const selector='.filters button,.auth-tab,.topic-chip,.len-chip,.chip,.tab-button,[role="tab"],[role="radio"],.segmented-control button';
+ const groups=new WeakMap();
+ function move(target){
+  const parent=target.parentElement;if(!parent)return;
+  let indicator=groups.get(parent);
+  if(!indicator){
+   indicator=document.createElement('span');indicator.className='mx-liquid-indicator';indicator.setAttribute('aria-hidden','true');
+   parent.classList.add('mx-liquid-group');parent.insertBefore(indicator,parent.firstChild);groups.set(parent,indicator);
+  }
+  const pr=parent.getBoundingClientRect(),r=target.getBoundingClientRect();
+  indicator.style.width=r.width+'px';indicator.style.height=r.height+'px';
+  indicator.style.transform='translate3d('+(r.left-pr.left+parent.scrollLeft)+'px,'+(r.top-pr.top+parent.scrollTop)+'px,0)';
+  parent.querySelectorAll(selector).forEach(el=>el.classList.toggle('mx-liquid-selected',el===target));
+ }
+ document.addEventListener('click',event=>{
+  const target=event.target.closest(selector);if(!target||target.disabled)return;
+  const siblings=[...target.parentElement.querySelectorAll(selector)];
+  if(siblings.length<2)return;
+  move(target);
+ });
+ document.querySelectorAll('.filters button.active,.auth-tab.active,.topic-chip.active,.len-chip.active,.chip.is-active,[role="tab"][aria-selected="true"],[role="radio"][aria-checked="true"]').forEach(el=>move(el));
+ addEventListener('resize',()=>document.querySelectorAll('.mx-liquid-group').forEach(group=>{
+  const selected=group.querySelector('.mx-liquid-selected');if(selected)move(selected);
+ }),{passive:true});
+})();
 /* Shared Medixa navigation and local learning progress. */
 (() => {
  const path=location.pathname.split('/').pop()||'index.html';
