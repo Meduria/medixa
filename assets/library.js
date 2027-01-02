@@ -4,7 +4,7 @@
  const nav=document.createElement('header');
  nav.dataset.medixaGlobalNav='true';
  const links=[['index.html','Library'],['anatomy.html','Explore'],['IMD-q-bank.html','Question banks'],['progress.html','Progress'],['premium.html','Premium']];
- nav.innerHTML='<a class="mx-brand" href="index.html" aria-label="Medixa home"><img class="mx-mark" src="assets/medixa-mark.svg" alt="" width="34" height="34"><span>medixa<span class="mx-brand-dot">.</span></span></a><nav class="mx-links" aria-label="Main navigation">'+links.map(([href,label])=>'<a href="'+href+'"'+(path===href?' aria-current="page"':'')+'>'+label+'</a>').join('')+'<button type="button" class="mx-account" id="mx-account-trigger">Account</button></nav>';
+ nav.innerHTML='<a class="mx-brand" href="index.html" aria-label="Medixa home"><span>medixa<span class="mx-brand-dot">.</span></span></a><nav class="mx-links" aria-label="Main navigation">'+links.map(([href,label])=>'<a href="'+href+'"'+(path===href?' aria-current="page"':'')+'>'+label+'</a>').join('')+'<button type="button" class="mx-account" id="mx-account-trigger">Account</button></nav>';
  const old=document.querySelectorAll('header.topbar,header.top,header.site-header,.topbar,.site-header');
  old.forEach(el=>{if(!el.closest('[data-medixa-global-nav]'))el.dataset.mxLegacyHeader='true'});
  document.body.prepend(nav);
@@ -48,7 +48,7 @@
  if(path==='progress.html'&&!document.querySelector('header, .topbar, .site-header, .top')){
   const nav=document.createElement('div');
   nav.dataset.medixaGlobalNav='true';
-  nav.innerHTML='<a class="mx-brand" href="index.html" aria-label="Medixa home"><img class="mx-mark" src="assets/medixa-mark.svg" alt="" width="36" height="36"><span>medixa</span></a><nav class="mx-links" aria-label="Main navigation"><a href="index.html">Library</a><a href="progress.html">Progress</a><a href="anatomy.html">Explore</a><a href="premium.html">Premium</a><button type="button" class="mx-account" id="mx-account-trigger">Sign in</button></nav>';
+  nav.innerHTML='<a class="mx-brand" href="index.html" aria-label="Medixa home"><span>medixa</span></a><nav class="mx-links" aria-label="Main navigation"><a href="index.html">Library</a><a href="progress.html">Progress</a><a href="anatomy.html">Explore</a><a href="premium.html">Premium</a><button type="button" class="mx-account" id="mx-account-trigger">Sign in</button></nav>';
   document.body.prepend(nav);
   nav.querySelector('#mx-account-trigger').addEventListener('click',()=>{location.href='index.html?auth=signin'});
   nav.querySelectorAll('.mx-links a').forEach(a=>{if(a.getAttribute('href')===path)a.setAttribute('aria-current','page')});
