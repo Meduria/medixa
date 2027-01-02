@@ -374,3 +374,42 @@ html[data-theme="dark"] body[data-medixa-page="home"] .hero h1 em{color:#BFDBFE}
 html[data-theme="dark"] body[data-medixa-page="home"] .hero-action.primary{background:#2563EB;border-color:#2563EB;color:#fff}
 html[data-theme="dark"] body[data-medixa-page="home"] .hero-action.secondary{background:var(--mx-white);border-color:var(--mx-line);color:var(--mx-ink)}
 html[data-theme="dark"] body[data-medixa-page="home"] .filters button.active{color:#BFDBFE;box-shadow:inset 0 -2px #60A5FA}
+
+
+/* Unified navigation shell: same geometry, hierarchy and controls on every page. */
+[data-medixa-global-nav]{
+ position:sticky!important;top:0;z-index:1200;width:100%;max-width:none!important;min-height:68px;
+ display:flex;align-items:center;justify-content:space-between;gap:24px;
+ padding:10px clamp(18px,5vw,72px)!important;margin:0!important;
+ background:rgba(18,34,56,.96)!important;color:#fff!important;
+ border:0!important;border-bottom:1px solid rgba(147,197,253,.28)!important;
+ box-shadow:0 8px 28px rgba(8,20,38,.13);backdrop-filter:blur(18px);
+ font:600 13px/1.35 Inter,system-ui,sans-serif;
+}
+[data-medixa-global-nav] .mx-brand{display:flex;align-items:center;gap:9px;color:#fff!important;text-decoration:none;font-size:21px;letter-spacing:-.055em;white-space:nowrap}
+[data-medixa-global-nav] .mx-mark{width:34px;height:34px;object-fit:contain}
+[data-medixa-global-nav] .mx-brand-dot{color:#93C5FD}
+[data-medixa-global-nav] .mx-links{display:flex;align-items:center;justify-content:flex-end;gap:5px;min-width:0}
+[data-medixa-global-nav] .mx-links a{display:inline-flex;align-items:center;min-height:40px;padding:9px 13px;border-radius:9px;color:#E5EDF8!important;text-decoration:none;white-space:nowrap;font-size:12px}
+[data-medixa-global-nav] .mx-links a:hover,[data-medixa-global-nav] .mx-links a[aria-current="page"]{background:rgba(147,197,253,.16);color:#fff!important}
+[data-medixa-global-nav] .mx-account{min-height:39px;padding:8px 15px;border:1px solid rgba(191,219,254,.45);border-radius:9px;background:#DCEBFF;color:#173B63;font-size:12px;font-weight:750}
+[data-mx-legacy-header="true"]{display:none!important}
+body{padding-top:0!important}
+.mx-liquid-group{position:relative;isolation:isolate}
+.mx-liquid-group>*:not(.mx-liquid-indicator){position:relative;z-index:1}
+.mx-liquid-indicator{position:absolute;left:0;top:0;z-index:0;pointer-events:none;border-radius:999px;
+ background:linear-gradient(110deg,rgba(37,99,235,.20),rgba(96,165,250,.30),rgba(37,99,235,.18));
+ border:1px solid rgba(37,99,235,.28);box-shadow:0 3px 14px rgba(37,99,235,.12);
+ transition:transform .58s cubic-bezier(.2,.85,.2,1),width .48s cubic-bezier(.2,.85,.2,1),height .48s cubic-bezier(.2,.85,.2,1);
+ filter:saturate(1.15);
+}
+.mx-liquid-selected{transition:color .35s ease,background-color .35s ease,border-color .35s ease}
+[data-medixa-global-nav] .mx-liquid-indicator{background:rgba(147,197,253,.18);border-color:rgba(191,219,254,.28);box-shadow:none}
+@media(max-width:760px){
+ [data-medixa-global-nav]{align-items:center;gap:8px;padding:9px 14px!important;flex-wrap:wrap}
+ [data-medixa-global-nav] .mx-links{width:100%;justify-content:flex-start;overflow-x:auto;overscroll-behavior-x:contain;padding:2px 0 5px;scrollbar-width:none}
+ [data-medixa-global-nav] .mx-links::-webkit-scrollbar{display:none}
+ [data-medixa-global-nav] .mx-links a{flex:0 0 auto;padding:8px 11px}
+ [data-medixa-global-nav] .mx-account{flex:0 0 auto}
+}
+@media(prefers-reduced-motion:reduce){.mx-liquid-indicator{transition:none!important}}

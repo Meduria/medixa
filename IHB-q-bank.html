@@ -310,10 +310,10 @@ a:hover{text-decoration:underline;}
   <section class="setup-panel" id="account-panel">
     <div class="panel-inner">
       <h2>Your Medixa access</h2>
-      <p class="panel-note" id="account-status">Try the free five-question preview. Sign in from the Medixa home page to access your account and purchases.</p>
+      <p class="panel-note" id="account-status">Your Medixa Premium access is checked automatically. New accounts receive a three-day trial.</p>
       <div style="display:flex;gap:.6rem;flex-wrap:wrap;align-items:center">
         <a class="btn-ghost" id="home-account-link" href="index.html?auth=signin">Sign in / Create account</a>
-        <button class="btn-primary" id="purchase-btn" type="button" disabled>Unlock all 500 questions · EGP 99</button>
+        <a class="btn-primary" href="premium.html">Medixa Premium · EGP 49/month</a>
       </div>
       <p class="panel-note" id="auth-message" role="status"></p>
     </div>
@@ -413,45 +413,21 @@ const QUESTIONS = [];
 
 
 async function refreshAccount(){
-  const status=document.getElementById('account-status');
-  const link=document.getElementById('home-account-link');
-  const purchase=document.getElementById('purchase-btn');
-  if(!supabaseClient){
-    status.textContent='Account access is being configured. You can still try the free preview when the question service is available.';
-    link.hidden=false;
-    return;
-  }
-  const {data:{session}}=await supabaseClient.auth.getSession();
-  status.textContent=session
-    ? 'Signed in as '+session.user.email+'. Your access is checked securely.'
-    : 'Try the free five-question preview. Sign in from the Medixa home page to access your account and purchases.';
-  link.hidden=!!session;
-  if(purchase) purchase.disabled=!session;
+ const status=document.getElementById('account-status');
+ const link=document.getElementById('home-account-link');
+ if(!supabaseClient){status.textContent='Account access is not configured yet.';return}
+ const {data:{session}}=await supabaseClient.auth.getSession();
+ link.hidden=!!session;
+ if(!session){status.textContent='Sign in to use your Premium trial or membership.';return}
+ try{
+  const response=await fetch('/api/access',{headers:{Authorization:'Bearer '+session.access_token},cache:'no-store'});
+  const data=await response.json();
+  status.textContent=data.access
+   ? (data.status==='trialing'?'Your three-day Premium trial is active.':'Your Medixa Premium membership is active.')
+   : 'Your Premium access is not active. Visit the membership page to learn more.';
+ }catch(_){status.textContent='Could not verify your membership.'}
 }
 refreshAccount();
-
-async function startIhbCheckout(){
-  const msg=document.getElementById('auth-message');
-  if(!supabaseClient){msg.textContent='Sign-in is not configured yet.';return;}
-  const {data:{session}}=await supabaseClient.auth.getSession();
-  if(!session){window.location.assign('index.html?auth=signin');return;}
-  const button=document.getElementById('purchase-btn');
-  button.disabled=true;button.textContent='Creating secure checkout…';
-  try{
-    const response=await fetch('/api/create-kashier-session',{
-      method:'POST',
-      headers:{'Content-Type':'application/json',Authorization:'Bearer '+session.access_token},
-      body:JSON.stringify({product:'ihb-q-bank'})
-    });
-    const result=await response.json();
-    if(!response.ok) throw new Error(result.error||'Checkout is unavailable.');
-    window.location.assign(result.checkoutUrl);
-  }catch(error){
-    msg.textContent=error.message;
-    button.disabled=false;button.textContent='Unlock all 500 questions · EGP 99';
-  }
-}
-document.getElementById('purchase-btn').addEventListener('click',startIhbCheckout);
 
 loadQuestions();
 
@@ -511,11 +487,11 @@ document.getElementById('retry-btn').addEventListener('click', () => {
 async function loadQuestions(){
   const startBtn=document.getElementById('start-btn');
   startBtn.disabled=true;
-  startBtn.textContent='Loading preview…';
+  startBtn.textContent='Loading questions…';
   try{
     const {data:{session}}=supabaseClient ? await supabaseClient.auth.getSession() : {data:{session:null}};
-    const headers={};
-    if(session?.access_token) headers.Authorization='Bearer '+session.access_token;
+    if(!session) throw new Error('Sign in to access Medixa Premium.');
+    const headers={Authorization:'Bearer '+session.access_token};
     const response=await fetch('/api/ihb-questions',{headers,cache:'no-store'});
     const payload=await response.json();
     if(!response.ok) throw new Error(payload.error||'Unable to load questions.');
@@ -528,12 +504,8 @@ async function loadQuestions(){
       btn.setAttribute('aria-pressed',String(selectedTopic===cat));btn.dataset.topic=cat;btn.textContent=cat;topicChipsWrap.appendChild(btn);
     });
     if(selectedTopic!=='All'&&!QUESTIONS.some(q=>q.category===selectedTopic)) state.topic='All';
-    const purchaseButton=document.getElementById('purchase-btn');
-    if(purchaseButton) purchaseButton.hidden=payload.premium;
     const accessNote=document.getElementById('account-status');
-    accessNote.textContent=payload.premium
-      ? 'Premium access · all '+payload.total+' IHB questions available.'
-      : 'Free preview · '+payload.questions.length+' of '+payload.total+' questions. Premium unlocks the complete bank.';
+    accessNote.textContent='Medixa Premium access · all '+payload.total+' IHB questions available.';
     startBtn.disabled=false;startBtn.textContent='Start quiz';
     return true;
   }catch(error){
