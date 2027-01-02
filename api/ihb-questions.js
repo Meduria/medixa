@@ -14,7 +14,7 @@ module.exports=async function handler(req,res){
  try{
   const allowed=await rateLimit({req,route:'ihb-questions',limit:30,windowSeconds:60});
   if(!allowed)return res.status(429).setHeader('Retry-After','60').json({error:'Too many requests. Please wait a minute and try again.'});
-  const token=String(req.headers.authorization||'').replace(/^Bearer\\s+/i,'');
+  const token=String(req.headers.authorization||'').replace(/^Bearer\s+/i,'');
   if(!token)return res.status(401).json({error:'Sign in to access Medixa Premium.'});
   const auth=await fetch(`${SUPABASE_URL}/auth/v1/user`,{headers:{apikey:SERVICE_ROLE_KEY,Authorization:`Bearer ${token}`}});
   if(!auth.ok)return res.status(401).json({error:'Your session has expired. Sign in again.'});
